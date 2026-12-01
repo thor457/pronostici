@@ -212,3 +212,8 @@ Dalla seconda parte (testo integrale):
 ## 80 — 29/11 11:25: «C'è qualcosa che non va! Deve caricare continuamente anche quando l'app non è in uso o vado da una pagina all'altra» (screenshot Quadro: «Analisi in corso: 0 di 122»)
 - Causa: a ogni riavvio dell'app (Android chiude la WebView in sottofondo) il telefono ripartiva da 0 e rianalizzava 90-120 partite già analizzate dal cloud (circa 3.000 richieste), e il controllo del cloud partiva solo dopo 15 s e al massimo ogni 50 minuti.
 - Correzioni: all'avvio si scaricano prima le analisi del cloud (dopo 2,5 s, e a ogni ritorno nell'app); il telefono analizza solo le partite che il cloud non ha ancora fatto o che vanno rinfrescate (entro 90 minuti dal via dopo 50 minuti); indicatore «⟳ analisi in corso x/y» visibile su ogni pagina; nel Quadro «N partite pronte dall'analisi del cloud (aggiornata ogni ora, anche ad app chiusa)». Prova: partite rianalizzate al riavvio da 90 a 22. Test 24/24.
+
+## 81. 01/12/2026 — "Non riesco a scaricare: il file non sembra una versione di Pronostici Pro"
+- Causa: il comando di aggiornamento versione (sed su `__BUILT=`) aveva riscritto anche la regola di controllo dell'aggiornamento, che pretendeva un numero fisso (es. `__BUILT=1795948150` seguito da cifre): ogni nuova versione veniva rifiutata.
+- Correzione: regola tornata `/__BUILT=(\d+)/`; nuovo `cloud/bump.py` che cambia solo la riga 1 e scrive marcatori di compatibilità (`<!--compat ...-->`) leggibili dalle 3 versioni rotte (prefissi 1795862108, 1795864619, 1795948150), con lo stesso numero di versione reale (niente ciclo di riavvio). Lo script si ferma se trova di nuovo una regola rotta.
+- Verifica: simulazione dei controlli vecchi e nuovo (tutti accettano, versione più nuova), test_app 24/24.
