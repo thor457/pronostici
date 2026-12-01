@@ -324,6 +324,22 @@ def multi_eval(sim, rho, dr, C):
     return R, legs, [[k, v[0], round(v[1] / v[0], 4)] for k, v in top]
 
 
+def lezioni(sim, rho, dr, C):
+    """Verifica continua delle lezioni del 1/12/2026 sulle stagioni mai viste: combo «favorita + Over 1,5» divise per scarto tra vittoria del modello e delle quote."""
+    R = defaultdict(lambda: [0, 0.0, 0.0, 0])
+    for r, lh, la in sim:
+        if not r['odds']: continue
+        M = apply_cal(matrix(lh, la, rho, dr), lh, la, C)
+        p1 = sum(M[i][j] for i in range(K) for j in range(K) if i > j); px = sum(M[i][i] for i in range(K)); p2 = 1 - p1 - px
+        q = [1 / o for o in r['odds']]; s = sum(q); mk = [x / s for x in q]
+        for cond, pw, mw in ((lambda i, j: i > j and i + j >= 2, p1, mk[0]), (lambda i, j: i < j and i + j >= 2, p2, mk[2])):
+            pc = sum(M[i][j] for i in range(K) for j in range(K) if cond(i, j))
+            if pc < 0.45: continue
+            g = pw - mw; key = '>=5' if g >= .05 else '2-5' if g >= .02 else '-2..2' if g > -.02 else '<-2'
+            v = R[key]; v[0] += 1; v[1] += pc; v[2] += pc * mw / pw; v[3] += cond(r['hg'], r['ag'])
+    return {k: dict(n=v[0], modello=round(v[1] / v[0], 3), corretta=round(v[2] / v[0], 3), reale=round(v[3] / v[0], 3)) for k, v in R.items()}
+
+
 def strips(legs, key, N, min_p=0.0):
     """Ogni fine settimana (finestra di 4 giorni) si sceglie la striscia di N partite con la copertura prevista piu' alta
     (una partita per campionato al massimo 2 volte), e si conta se entrano tutte."""
@@ -497,6 +513,7 @@ def main():
         for N in (2, 3, 5, 10, 20):
             ST['%s|%d' % (key, N)] = strips(legs, key, N)
     MR, mlegs, mtop = multi_eval(simTe, rho, dr, C if useC else None)
+    LZ = lezioni(simTe, rho, dr, C if useC else None); print('lezioni combo/mercato', LZ)
     MS = {'B|%d' % N: strips(mlegs, 'B', N) for N in (1, 2, 3, 4, 5, 8, 10)}
     print('multiesito DAZN: esito migliore per partita', {k: v for k, v in MS.items()}); print('esiti scelti piu spesso', mtop[:8])
     # taratura finale per l'app: si rifa' su TUTTE le stagioni (continuo), restando verificata sopra
@@ -517,7 +534,7 @@ def main():
     lgs = {lg: [round(L['gh'], 4), round(L['ga'], 4)] for lg, L in LG.items()}
     out = dict(t=int(time.time() * 1000), tsearch=tsearch, partite=len(rows), unc=list(UNC), addestramento=len(simTr), verifica=len(simTe), P=P, rho=rho, dr=dr,
                cal=Cfull, usaTaratura=useC, ll=dict(esatti_senza=e0['ll_exact'], esatti_con=e1['ll_exact'], uno_x_due=E['ll_1x2'], mercato=E['ll_1x2_mkt']),
-               rel=E['rel'], strisce=ST, mrel=MR, mstrisce=MS, mtop=mtop, teams=teams, leagues=lgs)
+               rel=E['rel'], lezioni=LZ, strisce=ST, mrel=MR, mstrisce=MS, mtop=mtop, teams=teams, leagues=lgs)
     R = {}
     try: R = json.load(open(os.path.join(ROOT, 'state', 'state.json'))).get('strRec') or {}
     except Exception as e: print('   registrazioni app non lette:', e)

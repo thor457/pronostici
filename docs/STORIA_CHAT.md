@@ -277,3 +277,7 @@ Dalla seconda parte (testo integrale):
 ## 91. 1/12/2026 19:07 — Definitive, controllo generale e forma recente nell'app
 Richiesta: definitive (multiesiti a 5 e multipla 100), nessun dato tralasciato (errore Inter 4-0 e Bayern), ultimo controllo, miglioramenti nell'app.
 Fatto: nuova funzione formCheck nell'app (strisce, alta quota ragionata, multipla del giorno): conta quante delle ultime 5 di ciascuna squadra finirebbero nel blocco scelto e confronta i gol recenti con i gol attesi; scarto forte = avviso e partita giù in classifica. Alta quota e multipla del giorno escludono le partite con gol attesi di riserva (lam.known false). Test 26/26 e casi Bayern/Oldham riconosciuti. Multipla 100 rivista: fuori Bayern-Hertha e Barnet-Rotherham, dentro Almere-VVSB e NAC-Genemuiden (1 + Over 2,5).
+
+## 92. 1/12/2026 22:45 — Analisi della serata e lezioni nell'app
+Risultati: striscia multiesiti 3/5 (persa per Crawley 0-3 e Coventry 2-0), multipla 5/9 (perse Plymouth 2-2, Dunfermline 1-0, Inter 1-0, Reading 1-1); esatti presi: Almere 3-0, Go Ahead 3-0, Alavés 0-2.
+Verifica sulle stagioni mai viste (29.569 partite): la sola lezione confermata è che quando il modello dà alla favorita 5+ punti più delle quote, le combo «favorita + Over» entrano molto meno (0,42 contro 0,54). App: correzione della probabilità col rapporto quote/modello e soglia di allarme portata da 12 a 5 punti; controllo della forma ridimensionato secondo la verifica (penalità 0,95, scarto dei gol solo avviso). Il trainer ricontrolla ogni ora la lezione (strisce.json → lezioni).
