@@ -52,5 +52,32 @@
     "modello app Pronostici Pro"
    ]
   }
+ ],
+ "tipster": [
+  {
+   "fonte": "Marino Private Bank (Telegram, 17:08), codice Marathon 667217",
+   "tipo": "sistema 9 doppie di risultati esatti",
+   "legs": [
+    {
+     "partita": "Gimnástica Torrelavega - Alavés",
+     "kickoff": "2026-12-01T21:00+01:00",
+     "esatti": {
+      "0-2": 6.6,
+      "1-3": 10.0,
+      "1-4": 16.0
+     }
+    },
+    {
+     "partita": "Coventry City - Ipswich Town",
+     "kickoff": "2026-12-01T21:00+01:00",
+     "esatti": {
+      "2-1": 9.5,
+      "1-2": 11.0,
+      "1-1": 6.25
+     }
+    }
+   ],
+   "lettura_claude": "probabilità che entri almeno una doppia circa 6-7%; Torrelavega-Alavés senza storico confrontabile (coppa tra 4ª serie e LaLiga): stima a intervallo 19-25% per 0-2/1-3/1-4 contro 31% letto dal bookmaker; Coventry 1-1/2-1/1-2 = 29,5% modello contro 35,6% bookmaker"
+  }
  ]
 }
