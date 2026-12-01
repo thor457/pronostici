@@ -131,6 +131,29 @@
     "p": 0.82,
     "alternativa": "X2 + Over 1,5 60%",
     "esatto": "1-2"
+   },
+   {
+    "partita": "Bayern Monaco - Hertha Berlino (DFB-Pokal)",
+    "ora": "20:45",
+    "mercato": "Over 1,5",
+    "p": "0.81-0.88",
+    "esatto": "2-1 (alternative 1-1, 2-0)",
+    "perde_se": "0-0 o 1-0/0-1",
+    "registrata": "2026-12-01T17:35:48+00:00"
+   },
+   {
+    "partita": "Bayern Monaco - Hertha Berlino (DFB-Pokal)",
+    "ora": "20:45",
+    "mercato": "Hertha segna",
+    "p": "0.63-0.65",
+    "perde_se": "Bayern non subisce (Urbig in porta al posto di Neuer)"
+   },
+   {
+    "partita": "Bayern Monaco - Hertha Berlino (DFB-Pokal)",
+    "ora": "20:45",
+    "mercato": "Multigol 2-4",
+    "p": "0.58-0.62",
+    "perde_se": "0-0/1-0 oppure goleada da 5+"
    }
   ],
   "fonti": [
@@ -139,6 +162,9 @@
    "strisce.json (matrice esatti verificata)",
    "LiveScore preview League One 1/12",
    "ESPN classifica"
+  ],
+  "note": [
+   "Bayern senza Kane (sindesmosi), Musiala, Neuer, Laimer, Saibari, Davies; Olise provino; Gnabry rientrato in allenamento; Bayern 7 gol nelle ultime 5, 3 senza vittorie. Hertha al completo, 5 vittorie di fila 15-1. Fonti: FotMob 1/12, ESPN, particle.news, thefootballfaithful, thewillnews, archysport, Yahoo preview"
   ]
  }
 }

@@ -8,6 +8,10 @@ import json, re, sys, time, unicodedata, urllib.request, concurrent.futures as c
 LG = {'E0': 47, 'E1': 48, 'E2': 108, 'E3': 109, 'EC': 117, 'I1': 55, 'I2': 86, 'SP1': 87, 'SP2': 140, 'D1': 54, 'D2': 146, 'F1': 53, 'F2': 110,
       'N1': 57, 'B1': 40, 'P1': 61, 'T1': 71, 'G1': 135, 'SC0': 64, 'SC1': 123, 'SC2': 124, 'SC3': 125, 'BRA': 268, 'ARG': 112, 'USA': 130,
       'MEX': 230, 'JPN': 223, 'NOR': 59, 'SWE': 67, 'DNK': 46, 'POL': 196, 'ROU': 189, 'AUT': 38, 'SWZ': 69, 'IRL': 126, 'CHN': 120, 'FIN': 51}
+ALIAS = [(r'^bayern (munchen|munich)$', 'bayern munich'), (r'^hertha( bsc| berlin)?$', 'hertha'), (r'^(1 )?(fc )?(koln|cologne)$', 'koln'), (r'^internazionale( milano)?$|^inter( milan)?$', 'inter'),
+         (r'^(borussia )?(monchengladbach|m gladbach)$', 'monchengladbach'), (r'^(1 )?(fc )?nurnberg$|^nuremberg$', 'nurnberg'), (r'^(sv )?werder bremen$', 'werder'), (r'^(vfb )?stuttgart$', 'stuttgart'),
+         (r'^(sg )?dynamo dresden$|^dresden$', 'dresden'), (r'^(tsg )?(1899 )?hoffenheim$', 'hoffenheim'), (r'^(1 )?(fsv )?mainz( 05)?$', 'mainz'), (r'^(sc )?freiburg$', 'freiburg'),
+         (r'^atletico( de)? madrid$|^atl madrid$', 'atletico madrid'), (r'^ac milan$|^milan$', 'milan'), (r'^as roma$|^roma$', 'roma'), (r'^ss lazio$|^lazio$', 'lazio'), (r'^ssc napoli$|^napoli$', 'napoli')]
 LAST = {}
 UA = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) Chrome/120 Mobile', 'Accept-Language': 'en-GB,en;q=0.8'}
 GENP = r'(deportivo|real|club|sporting|racing|cd|ud|sd|rcd|ca|cf|fk|sk|nk|ks|rs|sv|vfl|vfb|tsg|ssc|ac|as|us|ss)+'
@@ -30,6 +34,7 @@ def page(path, tries=4):
 def nrm(n):
     x = unicodedata.normalize('NFD', str(n or '').replace('ø', 'o').replace('æ', 'ae').replace('ß', 'ss')).encode('ascii', 'ignore').decode().lower()
     x = re.sub(r'[^a-z0-9 ]', ' ', x)
+    for r0, v0 in ALIAS: x = re.sub(r0, v0, x.strip())
     x = re.sub(r'^(fc|afc|cf|sc|cd|ud|sd|rc|ac|as|ss|us|sv|vfl|vfb|tsv|tsg|spvgg|1 fc|ogc|aj|ado|pec|nec|rs|real club|club)\s+(?=\w{3})', '', x.strip())
     return re.sub(r'[^a-z0-9]', '', x)
 
