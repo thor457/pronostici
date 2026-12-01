@@ -252,7 +252,7 @@ def fit_cal2(sim, rho, dr, prior=25.0):
 DIRS = {'1': lambda i, j: i > j, 'X': lambda i, j: i == j, '2': lambda i, j: i < j}
 
 
-def strip_sets(M, kmax=6):
+def strip_sets(M, kmax=10):
     """Per ogni k: insieme di k punteggi a copertura massima (libero) e insieme migliore dentro una sola direzione."""
     cells = sorted(((M[i][j], i, j) for i in range(K) for j in range(K)), reverse=True)
     free = {}
@@ -285,7 +285,7 @@ def evaluate(sim, rho, dr, C, label):
             q = [1 / o for o in r['odds']]; s = sum(q); ll_mkt += math.log(q[res] / s); n_mkt += 1
         free, dirb = strip_sets(M)
         rec = {}
-        for k in range(2, 7):
+        for k in range(2, 11):
             S, p = free[k]; hit = (hg, ag) in S
             b = min(9, int(p * 10)); rel[('L', k, b)][0] += 1; rel[('L', k, b)][1] += p; rel[('L', k, b)][2] += hit
             rec['L%d' % k] = (p, hit)
@@ -419,7 +419,7 @@ def selftrain(R, quar, rho, dr, C):
     for o in L:
         w, g = res['w'], res['g']; lh = g * ((1 - w) * o['s'][0] + w * o['p'][0]); la = g * ((1 - w) * o['s'][1] + w * o['p'][1]); M = M_of(lh, la)
         cells = sorted(((M[i][j], i, j) for i in range(K) for j in range(K)), reverse=True); hg, ag = min(K - 1, o['r'][0]), min(K - 1, o['r'][1]); acc = 0.0; inS = False
-        for k in range(1, 7):
+        for k in range(1, 11):
             acc += cells[k - 1][0]; inS = inS or (cells[k - 1][1], cells[k - 1][2]) == (hg, ag)
             if k >= 2: hits[k] += inS; pred[k] += acc
         S6 = [(i, j) for _, i, j in cells[:6]]; mx = max(i + j for i, j in S6)
@@ -461,7 +461,7 @@ def main():
     E = e1 if useC else e0
     if not useC: _, legs = evaluate(simTe, rho, dr, None, '')
     ST = {}
-    for key in ['L2', 'L3', 'L4', 'L5', 'L6', 'D2', 'D3', 'D4']:
+    for key in ['L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'D2', 'D3', 'D4']:
         for N in (2, 3, 5, 10, 20):
             ST['%s|%d' % (key, N)] = strips(legs, key, N)
     # taratura finale per l'app: si rifa' su TUTTE le stagioni (continuo), restando verificata sopra
