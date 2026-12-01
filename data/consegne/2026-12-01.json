@@ -551,5 +551,28 @@
     "p": 0.328
    }
   ]
+ },
+ "audit_sera": {
+  "t": "2026-12-01T21:43:58+00:00",
+  "fonte": "ESPN scoreboard",
+  "nota": "risultati FT dove indicato; le gare delle 21:00 erano all'85' circa (PARTIAL)",
+  "striscia": {
+   "Notts-Wimbledon ME4": "1-1 VINTA",
+   "Northampton-Fleetwood ME4": "0-1 VINTA",
+   "Crawley-Port Vale ME5": "0-3 PERSA",
+   "Newport-Walsall ME5": "2-2 VINTA",
+   "Coventry-Ipswich ME5": "1-0 all'84' PARTIAL (persa se resta così)"
+  },
+  "multipla": {
+   "Almere-VVSB 1+O2.5": "3-0 VINTA (esatto 3-0 preso)",
+   "NAC-Genemuiden 1+O2.5": "5-1 VINTA",
+   "Plymouth-Bromley 1+O1.5": "2-2 PERSA",
+   "Dunfermline-Arbroath 1+O1.5": "1-0 PERSA",
+   "Inter-Genoa 1+O1.5": "1-0 all'85' PARTIAL",
+   "Go Ahead-TOP Oss 1+O2.5": "3-0 all'87' PARTIAL",
+   "Betis 2+O1.5": "1-2 all'85' PARTIAL",
+   "Alavés 2+O1.5": "0-2 all'84' PARTIAL (esatto 0-2)",
+   "Reading-Doncaster O2.5": "1-1 all'86' PARTIAL"
+  }
  }
 }
