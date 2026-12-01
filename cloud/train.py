@@ -53,6 +53,15 @@ async def main():
         print('   mercati non aggiornati:', e)
         try: mk = json.load(open(os.path.join(ROOT, 'state', 'markets.json')))['t']
         except Exception: mk = None
+    print('0b. strisce multiesito: storico 6 stagioni, verifica su stagioni mai viste, forze squadre aggiornate')
+    sx = None
+    try:
+        import strisce
+        sx = strisce.main()['t']
+    except Exception as e:
+        print('   strisce non aggiornate:', e)
+        try: sx = json.load(open(os.path.join(ROOT, 'state', 'strisce.json')))['t']
+        except Exception: sx = None
     prev = open(st_path).read() if os.path.exists(st_path) else 'null'
     # CORREZIONE UNA TANTUM (28/11): dal 23/11 la taratura riceveva registrazioni fatte con gol attesi ricalcolati DOPO il risultato
     # (favorita indovinata 83-97% contro 75% vero). Si tolgono quelle registrazioni; da ora si registra solo ciò che era scritto prima del via.
@@ -181,7 +190,7 @@ async def main():
     try:
         ph = phone_slim(json.loads(out)); open(os.path.join(ROOT, 'state', 'phone.json'), 'w').write(ph)
     except Exception as e: print('   versione telefono non creata:', e)
-    meta = {'t': int(time.time() * 1000), 'guardia': (json.loads(g).get('bad') if g else None), 'score': score, 'verificate': nver, 'size': len(out), 'ph': len(ph) if ph else 0, 'minuti': round((time.time() - t0) / 60, 1), 'mk': mk}
+    meta = {'t': int(time.time() * 1000), 'guardia': (json.loads(g).get('bad') if g else None), 'score': score, 'verificate': nver, 'size': len(out), 'ph': len(ph) if ph else 0, 'minuti': round((time.time() - t0) / 60, 1), 'mk': mk, 'sx': sx}
     open(os.path.join(ROOT, 'state', 'meta.json'), 'w').write(json.dumps(meta))
     print('FATTO', json.dumps(meta))
 

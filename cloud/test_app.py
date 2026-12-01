@@ -43,6 +43,21 @@ async def main():
                     if 'entrano tutte' in txt.lower() or 'nessun' in txt.lower(): break
                 rep('multipla %s quota %s'%('mercati' if tipo=='m' else 'esatti',q),'entrano tutte' in txt.lower() and len(errs)==n0,'%.0fs %s'%(time.time()-t1,'; '.join(errs[n0:])))
             except Exception as e: rep('multipla '+tipo+q,False,str(e)[:150])
+        # strisce multiesito: storico locale (in produzione arriva dal cloud), copertura dei nomi delle squadre, costruzione di una striscia da 5
+        n0=len(errs); t1=time.time()
+        try:
+            sx=open('/home/claude/pronostici/state/strisce.json').read()
+            await pg.evaluate('s=>{window.STX=JSON.parse(s)}', sx)
+            cov=await pg.evaluate("""async()=>{const T=window.__T;let n=0,f=0,miss=[];for(const d of [0,1,2,3,4,5,6]){const L=await T.dayEvents(new Date(Date.now()+d*864e5));L.forEach(e=>{if(!/^(ita|eng|esp|ger|fra|ned|por|bel|tur|gre|sco)\./.test(e.league||''))return;n++;if(T.stxLam(e))f++;else if(miss.length<30)miss.push(e.home+'|'+e.away+'|'+e.league)})}return {n,f,miss}}""")
+            rep('strisce: squadre riconosciute nello storico',cov['n']==0 or cov['f']>=0.8*cov['n'],'%d su %d · non trovate: %s'%(cov['f'],cov['n'],', '.join(cov['miss'])))
+            await pg.click('nav button[data-t=str]'); await pg.wait_for_timeout(1500)
+            await pg.select_option('#sd','3'); await pg.click('#sgo'); txt=''
+            for k in range(90):
+                await pg.wait_for_timeout(2000); txt=await pg.inner_text('#sout')
+                if 'che entrino tutte' in txt or 'ci sono solo' in txt: break
+            rep('strisce multiesito da 5','che entrino tutte' in txt and 'Quando perde' in txt and len(errs)==n0,'%.0fs %s'%(time.time()-t1,'; '.join(errs[n0:])))
+            print(txt[:2500])
+        except Exception as e: rep('strisce multiesito',False,str(e)[:150])
         # pagine di Altro
         for go,name in [('tip','Tipster'),('err','Errori e correzioni'),('tr','Addestramento'),('metodo','Metodo'),('arb','Arbitri'),('cerca','Cerca'),('fonti','Fonti'),('upd','Aggiorna'),('rap','Rapporto'),('imp','Impostazioni')]:
             n0=len(errs)
