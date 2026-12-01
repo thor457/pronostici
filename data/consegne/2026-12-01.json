@@ -247,5 +247,40 @@
    "coventry_ipswich_ME5": 0.352,
    "nota": "lievi scostamenti dal ricalcolo, ordine invariato, nessun dato nuovo verificato che cambi la lettura"
   }
- ]
+ ],
+ "definitive_19": {
+  "issued_at": "2026-12-01T17:59:12+00:00",
+  "stato": "PRE_XI (controllo XI 19:55-20:10)",
+  "multiesiti": {
+   "legs": [
+    {
+     "partita": "Notts County - AFC Wimbledon",
+     "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+     "p": 0.382,
+     "esatto": "1-0"
+    },
+    {
+     "partita": "Coventry City - Ipswich Town",
+     "mercato": "MultiEsiti 5 1-1/2-1/1-2/2-2",
+     "p": 0.352,
+     "esatto": "1-1"
+    }
+   ],
+   "p_striscia": 0.134
+  },
+  "multipla_100": {
+   "invariata_rispetto_a": "multipla_100",
+   "revisione_esatti": {
+    "Bayern Munich - Hertha Berlin": "2-0 (era 2-1; 2-0 è il più probabile coerente con 1+O1.5, 9,3% contro 9,1%)"
+   },
+   "assenze_controllate_19": {
+    "Plymouth-Bromley": "TM: Patten (Bromley); FotMob/LiveScore senza elenco",
+    "Reading-Doncaster": "TM: James Collins (Doncaster)",
+    "Barnet-Rotherham": "TM: Austerfield (Rotherham)",
+    "Dunfermline-Arbroath": "TM: Oxborough (Dunfermline)",
+    "Notts-Wimbledon": "TM: Lipsiuc, Macari (Notts)",
+    "Coventry-Ipswich": "Coventry senza Awoniyi, Amenda, Woolfenden, Wright, Eccles (FotMob+LiveScore+TM concordi)"
+   }
+  }
+ }
 }
