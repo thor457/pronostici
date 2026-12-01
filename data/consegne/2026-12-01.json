@@ -50,6 +50,20 @@
     "ESPN summary (classifica, ultime 5, precedenti)",
     "365Scores (indisponibili Coventry)",
     "modello app Pronostici Pro"
+   ],
+   "verifiche": [
+    {
+     "ora": "2026-12-01T17:55+01:00",
+     "partita": "Notts County - AFC Wimbledon",
+     "dato_nuovo": "Notts senza Kanu (squalificato, rosso vs MK Dons) e Smyth (5° giallo), infortunati Platt, Enoru, Macari, Lipsiuc, Longelo, Cooper, Acquah; Tsaroulla in dubbio. Wimbledon senza Stevens, Richards, Sweeney, Sessegnon. Notts: ultime 6 di campionato tutte sotto i 3 gol; Wimbledon: nessuna vittoria nelle ultime 6 in trasferta",
+     "fonti": [
+      "whoscored.com preview e articolo 1/12",
+      "livescore.com 1/12",
+      "dave.sport 1/12",
+      "sportsmole.co.uk 29/11"
+     ],
+     "effetto": "gol attesi Notts ridotti: la gamba MultiEsiti 4 0-0/1-1/0-1/1-0 è più sostenuta; nessun cambio della giocata"
+    }
    ]
   }
  ],
