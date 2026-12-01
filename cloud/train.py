@@ -37,6 +37,7 @@ def phone_slim(S):
     for k in ('xi', 'cp', 'tipA', 'news', 'refOf'): O[k] = {i: v for i, v in (S.get(k) or {}).items() if i in ids}
     V = S.get('ver') or {}; O['ver'] = dict(sorted(V.items(), key=lambda x: -(x[1].get('t') or 0) if isinstance(x[1], dict) else 0)[:250])
     O['audits'] = (S.get('audits') or [])[:60]
+    O['fmw'] = {i: v for i, v in (S.get('fmw') or {}).items() if isinstance(v, dict) and (v.get('t') or 0) > now - 36 * 3600e3}
     O['strRec'] = {i: v for i, v in (S.get('strRec') or {}).items() if isinstance(v, dict) and (v.get('k') or 0) > now - 7 * 864e5}  # il riepilogo di tutto e' in strisce.json
     O['players'] = {k: v for k, v in (S.get('players') or {}).items() if isinstance(v, list) and (v[0] or 0) >= 3}
     O['fmP'] = {k: v for k, v in (S.get('fmP') or {}).items() if isinstance(v, dict) and now - (v.get('t') or 0) < 864e5}
@@ -141,6 +142,17 @@ async def main():
         print('  ', await ev("async()=>{const n=await window.__T.ytStep(true); const Y=window.__S().yt||{}, w=Y.w||{}, V=Y.v||{}; const vs=Object.keys(V).map(id=>(V[id].title||id).slice(0,38)+': '+(V[id].tr?'sottotitoli':'descrizione')+' '+(V[id].m||[]).length+' partite'+(V[id].why?' ('+V[id].why+')':'')).join(' | '); return n+' pagine lette; '+Object.keys(w).map(u=>u.replace(/https?:\\/\\/(www\\.)?/,'').slice(0,40)+' '+(w[u].ok?'ok '+(w[u].m||[]).length+' partite':'no '+(w[u].why||''))).join(' | ')+' || VIDEO: '+vs}", 600))
         print('  infortunati Transfermarkt:', await ev("async()=>{await window.__T.siteStep(); const I=window.__S().tmInj||{}; return Object.keys(I).map(k=>k+' '+((I[k].L||[]).length)).join(', ')}", 300))
         print('   ', await ev(SNAPN))
+        print('2d. FotMob dalle pagine web (l API ora pretende una firma): formazioni e indisponibili delle partite con storico e delle coppe nelle prossime 30 ore')
+        try:
+            import fotmob_web
+            evs = await ev("""async()=>{const T=window.__T,out=[],now=Date.now();for(const d of [0,1]){let L=[];try{L=await T.dayEvents(new Date(now+d*864e5))}catch(x){}
+              L.forEach(e=>{const k=new Date(e.date).getTime();if(e.done||e.state!=='pre'||k<now||k>now+30*3600e3)return;let z=null;try{z=T.stxLam(e)}catch(x){}
+              const cup=/cup|copa|coppa|pokal|coupe|ta[cç]a|beker|trophy/i.test((e.league||'')+' '+(e.lgName||''));if(!z&&!cup)return;
+              out.push({id:String(e.id),home:e.home,away:e.away,date:e.date,fl:z?z.lg:null,cup:cup,league:e.league||'',lgName:e.lgName||''})})}return JSON.stringify(out)}""", 300)
+            E = json.loads(evs or '[]'); R = fotmob_web.collect(E)
+            await pg.evaluate("(R)=>{const S=window.__S();S.fmw=S.fmw||{};Object.assign(S.fmw,R);const lim=Date.now()-2*864e5;Object.keys(S.fmw).forEach(k=>{if((S.fmw[k].t||0)<lim)delete S.fmw[k]})}", R)
+            print('   ', len(E), 'partite cercate,', len(R), 'trovate su FotMob;', sum(1 for r in R.values() if r.get('assenze_valide')), 'con indisponibili affidabili;', sum(1 for r in R.values() if r.get('confermata')), 'con formazioni ufficiali')
+        except Exception as e: print('   FotMob non letto:', e)
         print('3. formazioni ufficiali'); print('  ', await ev("async()=>{await window.__T.pollLU(); return Object.keys(window.__S().lu||{}).length}", 300))
         print('   ', await ev(SNAPN))
         print('4. verifica e audit di tutte le partite finite (ieri l\'altro, ieri, oggi), prima e dopo le ufficiali')
