@@ -166,5 +166,77 @@
   "note": [
    "Bayern senza Kane (sindesmosi), Musiala, Neuer, Laimer, Saibari, Davies; Olise provino; Gnabry rientrato in allenamento; Bayern 7 gol nelle ultime 5, 3 senza vittorie. Hertha al completo, 5 vittorie di fila 15-1. Fonti: FotMob 1/12, ESPN, particle.news, thefootballfaithful, thewillnews, archysport, Yahoo preview"
   ]
+ },
+ "multipla_100": {
+  "issued_at": "2026-12-01T17:44:01+00:00",
+  "xi": "PRE_XI (ricontrollo 19:55-20:05)",
+  "prob_tutte": 0.0077,
+  "quota_equa": 130,
+  "legs": [
+   {
+    "partita": "Internazionale - Genoa",
+    "ko": "21:00",
+    "mercato": "1 + Over 1,5",
+    "p": 0.68,
+    "esatto": "2-0"
+   },
+   {
+    "partita": "Go Ahead Eagles - TOP Oss",
+    "ko": "21:00",
+    "mercato": "1 + Over 1,5",
+    "p": 0.67,
+    "esatto": "2-0"
+   },
+   {
+    "partita": "CD Extremadura - Real Betis",
+    "ko": "21:00",
+    "mercato": "2 + Over 1,5",
+    "p": 0.64,
+    "esatto": "0-2"
+   },
+   {
+    "partita": "Bayern Munich - Hertha Berlin",
+    "ko": "20:45",
+    "mercato": "1 + Over 1,5",
+    "p": 0.6,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Gimnástica Torrelavega - Alavés",
+    "ko": "21:00",
+    "mercato": "2 + Over 1,5",
+    "p": 0.6,
+    "esatto": "0-2"
+   },
+   {
+    "partita": "Plymouth Argyle - Bromley",
+    "ko": "20:45",
+    "mercato": "1 + Over 1,5",
+    "p": 0.53,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Reading - Doncaster Rovers",
+    "ko": "21:00",
+    "mercato": "1 + Over 1,5",
+    "p": 0.52,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Dunfermline Athletic - Arbroath",
+    "ko": "20:45",
+    "mercato": "1 + Over 1,5",
+    "p": 0.52,
+    "esatto": "2-0"
+   },
+   {
+    "partita": "Barnet - Rotherham United",
+    "ko": "20:45",
+    "mercato": "1 + Over 1,5",
+    "p": 0.51,
+    "esatto": "2-1"
+   }
+  ],
+  "metodo": "matrice esatti verificata (combo tarate su 29.569 partite 2024-27), assenze FotMob web/LiveScore/Transfermarkt, controllo finale quote ESPN; escluse partite con gol attesi di riserva (dati assenti)"
  }
 }
