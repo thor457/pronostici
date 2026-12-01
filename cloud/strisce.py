@@ -346,35 +346,31 @@ def strips(legs, key, N, min_p=0.0):
                 gambe=leg_n, gambe_entrate=leg_hit, pct_gamba=round(leg_hit / leg_n, 4) if leg_n else None)
 
 
-def search(tr, t0):
-    # 1) ricerca dei parametri SOLO sulle stagioni di addestramento
-    base = dict(hl=120, wst=0.4, n0=6.0, carry=0.65, prom_a=0.85, prom_d=1.15)
-    best = None
-    grid = [dict(base, hl=hl, wst=w, n0=n0) for hl in (60, 120, 240) for w in (0.25, 0.45, 0.65) for n0 in (4.0, 8.0)]
-    for P in grid:
-        sim, _, _ = simulate(tr, P)
-        for rho in (-0.04, -0.09):
-            for dr in (1.0, 1.08):
-                v = loglik(sim, rho, dr)
-                if best is None or v > best[0]: best = (v, P, rho, dr)
-    v, P, rho, dr = best
-    for carry in (0.5, 0.65, 0.8):
-        P2 = dict(P, carry=carry); sim, _, _ = simulate(tr, P2); v2 = loglik(sim, rho, dr)
-        if v2 > v: v, P = v2, P2
-    bs = None
-    for st_ in (0.5, 0.65, 0.8, 1.0):
-        for sd_ in (0.85, 1.0, 1.1):
-            P2 = dict(P, st=st_, sd=sd_); sm, _, _ = simulate(tr, P2); v2 = loglik(sm, rho, dr)
-            if bs is None or v2 > bs[0]: bs = (v2, P2)
-    v, P = bs; print('regressione verso la media: totale gol', P['st'], 'divario', P['sd'])
-    sim, _, _ = simulate(tr, P); sub = sim[::3]; bu = None
-    for sg in (0.0, 0.1, 0.18, 0.26):
-        for tu in (0.0, 0.1, 0.2):
-            UNC[:] = [sg, tu]; v2 = loglik(sub, rho, dr)
-            if bu is None or v2 > bu[0]: bu = (v2, sg, tu)
-    UNC[:] = [bu[1], bu[2]]; v = loglik(sim, rho, dr)
-    print('incertezza gol attesi (ritmo, divario):', UNC)
-    print('parametri', P, 'rho', rho, 'pareggi', dr, 'loglik addestramento %.4f' % v, '%.0fs' % (time.time() - t0))
+def search(tr, t0, start=None):
+    """Ottimizzazione parametro per parametro (discesa a coordinate) sulle sole stagioni di addestramento.
+    Ogni giorno riparte dall'ottimo del giorno prima e prova i valori vicini (piu' grandi e piu' piccoli): l'ottimo segue i dati."""
+    P = dict(start['P']) if start else dict(hl=750, wst=0.45, n0=15.0, carry=0.95, prom_a=0.85, prom_d=1.05, st=0.5, sd=0.95)
+    rho, dr = (start['rho'], start['dr']) if start else (-0.02, 1.04)
+    cache = {}
+    def f(P, rho, dr):
+        k = json.dumps([P, rho, dr], sort_keys=True)
+        if k not in cache: sim, _, _ = simulate(tr, P); cache[k] = loglik(sim, rho, dr)
+        return cache[k]
+    best = f(P, rho, dr); steps = {'hl': 1.3, 'n0': 1.3, 'wst': 0.08, 'carry': 0.04, 'prom_a': 0.04, 'prom_d': 0.04, 'st': 0.07, 'sd': 0.04}
+    for rnd in range(2):
+        moved = False
+        for k, st_ in steps.items():
+            for v in ((P[k] * st_, P[k] / st_) if k in ('hl', 'n0') else (P[k] + st_, P[k] - st_)):
+                v = round(max(0.0, min(3000.0, v)), 4)
+                if k in ('wst', 'carry', 'st') and not 0 <= v <= 1: continue
+                Q = dict(P, **{k: v}); s2 = f(Q, rho, dr)
+                if s2 > best + 1e-6: best, P, moved = s2, Q, True
+        for r2 in (rho - 0.02, rho + 0.02):
+            for d2 in (dr - 0.03, dr, dr + 0.03):
+                s2 = f(P, round(r2, 3), round(d2, 3))
+                if s2 > best + 1e-6: best, rho, dr, moved = s2, round(r2, 3), round(d2, 3), True
+        print('  ricerca giro', rnd, 'errore addestramento %.5f' % -best, P, rho, dr, '%.0fs' % (time.time() - t0), flush=True)
+        if not moved: break
     return P, rho, dr
 
 
@@ -480,7 +476,11 @@ def main():
         P, rho, dr = old['P'], old['rho'], old['dr']; UNC[:] = old.get('unc', [0, 0]); tsearch = old['tsearch']
         print('parametri del giorno', P)
     else:
-        P, rho, dr = search(tr, t0); tsearch = int(time.time() * 1000)
+        st0 = None
+        try:
+            o0 = json.load(open(os.path.join(ROOT, 'state', 'strisce.json'))); st0 = {'P': o0['P'], 'rho': o0['rho'], 'dr': o0['dr']} if 'wsh' not in o0['P'] or True else None
+        except Exception: pass
+        P, rho, dr = search(tr, t0, st0); tsearch = int(time.time() * 1000)
     simA, _, _ = simulate(rows, P)
     simTr = [x for x in simA if x[0]['d'] < SPLIT]; simTe = [x for x in simA if x[0]['d'] >= SPLIT]
     C = fit_cal2(simTr, rho, dr)
