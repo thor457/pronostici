@@ -93,5 +93,52 @@
    ],
    "lettura_claude": "probabilità che entri almeno una doppia circa 6-7%; Torrelavega-Alavés senza storico confrontabile (coppa tra 4ª serie e LaLiga): stima a intervallo 19-25% per 0-2/1-3/1-4 contro 31% letto dal bookmaker; Coventry 1-1/2-1/1-2 = 29,5% modello contro 35,6% bookmaker"
   }
- ]
+ ],
+ "mercati_stasera": {
+  "issued_at": "2026-12-01T17:32:31+00:00",
+  "xi": "PRE_XI",
+  "giocate": [
+   {
+    "partita": "Barnsley - Wycombe Wanderers",
+    "ora": "20:45",
+    "mercato": "Corner totali Over 9,5",
+    "p": 0.86,
+    "nota": "modello oltre la fascia tarata (verificata fino a ~75%); Barnsley in casa 6/7 sopra 9,5, Wycombe fuori 6/8",
+    "alternativa": "Over 11,5 corner 71%; Over 15,5 34% (non gamba solida)",
+    "perde_se": "partita bloccata a centrocampo, Wycombe in vantaggio presto che abbassa i ritmi"
+   },
+   {
+    "partita": "Reading - Doncaster Rovers",
+    "ora": "21:00",
+    "mercato": "1X + Over 1,5",
+    "p": 0.707,
+    "esatto": "2-1",
+    "perde_se": "0-0, 1-0 o vittoria Doncaster"
+   },
+   {
+    "partita": "Plymouth Argyle - Bromley",
+    "ora": "20:45",
+    "mercato": "Plymouth segna (Over 0,5 squadra di casa)",
+    "p": 0.894,
+    "alternativa": "1X + Over 1,5 71%; 1X + Under 3,5 51%",
+    "esatto": "2-1 / 1-0",
+    "perde_se": "0-0 o 0-x"
+   },
+   {
+    "partita": "Barnsley - Wycombe Wanderers",
+    "ora": "20:45",
+    "mercato": "Wycombe segna",
+    "p": 0.82,
+    "alternativa": "X2 + Over 1,5 60%",
+    "esatto": "1-2"
+   }
+  ],
+  "fonti": [
+   "football-data.co.uk 2026-27 (corner e gol partita per partita)",
+   "markets.json (modello corner verificato con taratura)",
+   "strisce.json (matrice esatti verificata)",
+   "LiveScore preview League One 1/12",
+   "ESPN classifica"
+  ]
+ }
 }
