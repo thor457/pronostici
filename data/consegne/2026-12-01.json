@@ -251,6 +251,12 @@
    "t": "2026-12-01T18:38:49+00:00",
    "esito": "XI 20:00 controllati (LiveScore; FotMob non ancora pubblicato): Almere con Druijf, Dors, Jamie Jacobs, Ritmeester; NAC con Gladon, Seuntjens, Nassoh, Brym. Nessuna rotazione offensiva: gambe confermate",
    "nota": "FotMob dava Hoedemakers assente, LiveScore lo ha nell'XI: non cambia la gamba"
+  },
+  {
+   "t": "2026-12-01T18:56:19+00:00",
+   "fonte": "LiveScore lineups (eid 1803085, 1803661, 1803653, 1803659, 1793661, 1803087, 1803088)",
+   "esito": "XI ufficiali usciti per Notts, Northampton, Crawley, Newport, Coventry, Plymouth, Reading: gambe confermate. Correzioni ai dati: Ched Evans (Fleetwood), James Collins (Doncaster) e Crole (Newport) sono TITOLARI, Transfermarkt li dava fuori; i gol attesi del modello non usavano quelle assenze, quindi le probabilità non cambiano. Coventry: Thomas-Asante e Gboho titolari, Wright e Awoniyi fuori confermati.",
+   "in_attesa": "Inter, Go Ahead, Betis, Alavés, Dunfermline: XI non ancora pubblicati alle 19:57"
   }
  ],
  "definitive_19": {
