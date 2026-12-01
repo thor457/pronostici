@@ -249,3 +249,9 @@ Dalla seconda parte (testo integrale):
 - La ricerca giornaliera nel cloud ora è a coordinate e riparte dall'ottimo del giorno prima (prima tornava alla griglia vecchia).
 - Provati e scartati perché non migliorano la verifica: tiri totali, giorni di riposo, incertezza sui gol attesi, pareggi e punteggi bassi per singolo campionato (2,91380 contro 2,91379).
 - Valore dell'informazione del mercato (solo misura, non usata per regola dell'utente): errore esatti 2,9138 → 2,8933; esito multiesito migliore entrato 38,5% → 39,3% su 29.569 partite. Il modello senza quote è ben tarato (38,5% reale contro 38,6% previsto).
+
+## 87. 01/12/2026 16:39 — Intensivo per la striscia delle 21
+- Stabilità: "nessun indisponibile segnalato" compariva anche quando FotMob non rispondeva (dato falso). Ora le assenze si incrociano FotMob + 365Scores; elenco vuoto = dato assente; se nessuna fonte risponde l'app scrive "Assenze NON verificate" e la partita scende in classifica.
+- Nuove informazioni integrate (ESPN, dati descrittivi con fonte): classifica (posizione, punti, partite giocate, diff. reti), partite in meno, posizioni di testa/coda tarate sul numero di squadre, ultime 5 con punteggi, precedenti. Corretti due conflitti con campi già usati da altre schede (form, h2h): la scheda partita di Coventry–Ipswich si bloccava.
+- Abbinamento squadre scozzesi (Greenock Morton = Morton, Ayr, Raith, Queen's Park, Inverness, Partick).
+- Striscia delle 21 registrata in data/consegne/2026-12-01.json prima del via.
