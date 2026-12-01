@@ -199,4 +199,5 @@ async def main():
     open(os.path.join(ROOT, 'state', 'meta.json'), 'w').write(json.dumps(meta))
     print('FATTO', json.dumps(meta))
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

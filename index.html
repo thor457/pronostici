@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1420"><title>Pronostici Pro</title><script>window.__BUILT=1796140304;</script><!--compat __BUILT=17958621081796140304 __BUILT=17958646191796140304 __BUILT=17959481501796140304--><style>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1420"><title>Pronostici Pro</title><script>window.__BUILT=1796141992;</script><!--compat __BUILT=17958621081796141992 __BUILT=17958646191796141992 __BUILT=17959481501796141992--><style>
 .updb{position:fixed;left:10px;right:10px;bottom:76px;background:#0b1220f2;color:#fff;border:1px solid #ffffff22;border-radius:14px;padding:11px 13px;font-size:13px;z-index:998;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .rap{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.45;margin:0;color:var(--tx)}
 .xip{width:100%;height:auto;display:block;border-radius:12px;margin:6px 0;box-shadow:0 8px 20px #0004}
@@ -1516,7 +1516,7 @@ function applyLive(ev) { if (!ev || !LIVE.t) return; let g = LIVE.m[lkey(P.IT[ev
   if (!g) return; if (g.st === 4 && g.hs >= 0) { ev.done = true; ev.state = 'post'; ev.hs = g.hs; ev.as = g.as; ev.min = ''; } else if (g.st === 3) { ev.state = 'in'; ev.done = false; ev.hs = g.hs; ev.as = g.as; ev.min = g.min || g.stt; } ev.g365id = ev.g365id || g.id; if (g.sid) ev.sid = ev.sid || g.sid; }
 // elenco live unico: SofaScore e' il riferimento (punteggio e minuto), 365Scores completa l'elenco
 async function fetchLiveAll() { const L = await P.fetchLive().catch(e => { if (!LIVE.list.length) throw e; return LIVE.list.slice(); });
-  try { if (sofaOff()) throw 0; const SL = await fast(P.fetchSofaList(), LIVE.list.length ? 3000 : 5000); if (!SL) { S.sofaSt = { ok: 0, t: Date.now(), err: 'lista SofaScore lenta' }; throw 0; } SL.forEach(x => { if (x.st !== 3 && x.st !== 4) return; const g = L.find(y => sameT(y.home, x.hn) && sameT(y.away, x.an) || sameT(y.home, x.an) && sameT(y.away, x.hn));
+  try { if (sofaOff()) throw 0; const msS = (LIVE.list || []).length ? 3000 : 5000, pS = P.fetchSofaList().catch(() => null); const SL = await fast(pS, msS); if (!SL) { S.sofaSt = { ok: 0, t: Date.now(), err: 'lista SofaScore lenta' }; throw 0; } SL.forEach(x => { if (x.st !== 3 && x.st !== 4) return; const g = L.find(y => sameT(y.home, x.hn) && sameT(y.away, x.an) || sameT(y.home, x.an) && sameT(y.away, x.hn));
     if (g) { g.sid = x.id; if (x.st === 3 || x.st === 4) { g.hs = x.hs; g.as = x.as; g.st = x.st; g.stt = x.stt; g.min = x.min || g.min; } }
     else if (x.hn && x.an && x.st === 3) L.push({ id: null, sid: x.id, home: x.hn, away: x.an, hs: x.hs, as: x.as, st: 3, stt: x.stt, min: x.min, comp: x.comp || 'SofaScore', start: x.start }); }); } catch (e) { }
   return L; }
@@ -2308,7 +2308,8 @@ function vStrisce() { let X = window.STX; const pc = x => (x * 100).toFixed(x < 
     for (let d = 0; d < days; d++) { const k = ymd(addDays(today, d)); try { if (!DAYC[k] || Date.now() - DAYC[k].t > 12 * 60000) DAYC[k] = { t: Date.now(), L: await dayEvents(addDays(today, d)) }; pool = pool.concat(DAYC[k].L); } catch (e) { } }
     const sn = new Set(); pool = dedupEv(pool.filter(x => { if (sn.has(x.id)) return false; sn.add(x.id); return !x.done && x.state === 'pre' && new Date(x.date) > Date.now() && !YOUTH.test(x.home + ' ' + x.away + ' ' + (x.lgName || '')); })).map(prepEv);
     let C = pool.map(LEG).filter(g => g && g.ls); C.forEach(g => strRecord(g.ev));
-    if (C.length < N) { el.innerHTML = '<div class="card warn">Nei giorni scelti ci sono solo ' + C.length + ' partite dei 22 campionati con storico completo: scegli più giorni o meno partite.</div>'; return; }
+    if (!pool.length) { el.innerHTML = '<div class="card warn">Non riesco a caricare il palinsesto: il telefono non raggiunge le fonti (rete assente o lenta). Riprova tra un momento.</div>'; return; }
+    if (C.length < N) { el.innerHTML = '<div class="card warn">Nei giorni scelti ci sono solo ' + C.length + ' partite non ancora iniziate dei ' + Object.keys(X.leagues || {}).length + ' campionati con storico completo: scegli più giorni o meno partite.</div>'; return; }
     C.sort((a, b) => b.cal.p - a.cal.p); const cand = C.slice(0, Math.min(C.length, N * 2 + 2)), DT = {}; let done = 0;
     el.innerHTML = '<div class="sm">Leggo assenze, formazioni e notizie delle ' + cand.length + ' partite candidate: 0 di ' + cand.length + '…</div>';
     let i = 0; await Promise.all([0, 1, 2, 3].map(async () => { while (i < cand.length) { const g = cand[i++]; try { const dt = await Promise.race([loadMatchData(g.ev), zz(14000).then(() => null)]); DT[g.ev.id] = dt;
@@ -3394,7 +3395,7 @@ function liveChecks(g, f) { if (!f || !f.sn) return ''; const sn = f.sn, cur = {
 function liveMinTxt(g) { const m = g.min && String(g.min).trim(); if (m && m !== "0'") return m; const st = String(g.stt || ''); if (st && !/^(started|live|in corso|inprogress)$/i.test(st)) return /half ?time|intervallo/i.test(st) ? 'Intervallo' : st;
   const el = Math.floor((Date.now() - new Date(g.start)) / 60000); if (!(el >= 0)) return 'In corso'; return el <= 47 ? '~' + Math.max(1, el) + "'" : el <= 62 ? 'Intervallo (circa)' : '~' + Math.min(90, el - 15) + "'"; }
 const sofaOff = () => S.sofaSt && S.sofaSt.ok === 0 && Date.now() - S.sofaSt.t < 10 * 60e3;
-const fast = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), zz(ms).then(() => null)]);
+function fast(p, ms) { return Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]); } /* dichiarata come funzione: disponibile anche alle chiamate dell'avvio (prima una richiesta SofaScore partiva senza protezione e l'errore restava non gestito) */
 async function vLive() {
   if (liveT) clearInterval(liveT);
   root.innerHTML = head('Live', 'Tutte le partite del mondo minuto per minuto · si aggiorna ogni 20 secondi') + '<div class="seg" id="lsg"><button data-f="live">In corso</button><button data-f="mine">Con pronostico</button><button data-f="end">Finite</button><button data-f="all">Tutte</button></div><div id="lv"><div class="skel"></div><div class="skel"></div></div>';

@@ -255,3 +255,9 @@ Dalla seconda parte (testo integrale):
 - Nuove informazioni integrate (ESPN, dati descrittivi con fonte): classifica (posizione, punti, partite giocate, diff. reti), partite in meno, posizioni di testa/coda tarate sul numero di squadre, ultime 5 con punteggi, precedenti. Corretti due conflitti con campi già usati da altre schede (form, h2h): la scheda partita di Coventry–Ipswich si bloccava.
 - Abbinamento squadre scozzesi (Greenock Morton = Morton, Ayr, Raith, Queen's Park, Inverness, Partick).
 - Striscia delle 21 registrata in data/consegne/2026-12-01.json prima del via.
+
+## 88. 01/12/2026 16:56 — Controllo completo "senza il minimo errore"
+- Verificato sulla versione pubblicata: file su GitHub identici a quelli locali; aggiornamento accettato dalle 3 versioni difettose del 28-29/11; storico delle strisce scaricato dal telefono; 11 combinazioni della scheda Strisce (6 mercati DAZN, tutti, punteggi liberi; 1-2-3-5 partite; 1-3 giorni) senza errori; apertura partita dalla striscia ok.
+- Errore trovato e corretto: all'avvio una richiesta SofaScore partiva prima che la protezione `fast` fosse definita → errore "Failed to fetch" non gestito; ora la richiesta è protetta nell'istante in cui parte e `fast` è una funzione disponibile dall'avvio. Scansione di tutte le schede e pagine con rete e senza rete: 0 errori non gestiti.
+- Senza rete la scheda Strisce diceva "0 partite dei 22 campionati": ora dice che il palinsesto non si carica; il numero di campionati è quello reale (38).
+- Cloud: passo strStep nel flusso reale di train.py (89 registrazioni prima del via, tutte complete, nessuna dopo il via), il telefono le riceve; verifica: risultato dei 90' accettato, supplementari/rigori esclusi, registrazione dopo il via scartata, partita in corso non verificata. train.py ora parte solo se lanciato direttamente (un import di collaudo aveva avviato un giro intero, fermato prima di salvare; file ripristinati).
