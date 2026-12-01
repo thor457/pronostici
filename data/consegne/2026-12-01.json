@@ -282,5 +282,64 @@
     "Coventry-Ipswich": "Coventry senza Awoniyi, Amenda, Woolfenden, Wright, Eccles (FotMob+LiveScore+TM concordi)"
    }
   }
+ },
+ "striscia_multiesiti_5": {
+  "issued_at": "2026-12-01T18:01:58+00:00",
+  "stato": "PRE_XI",
+  "sostituisce": "striscia a 2 su richiesta dell'utente (almeno 5)",
+  "legs": [
+   {
+    "partita": "Notts County - AFC Wimbledon",
+    "ko": "20:45",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.382,
+    "esatto": "1-0",
+    "note": "forma 3/10; TM: Lipsiuc, Macari (Notts)"
+   },
+   {
+    "partita": "Northampton Town - Fleetwood Town",
+    "ko": "20:45",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.356,
+    "esatto": "1-1",
+    "note": "forma 4/10; TM: Ched Evans (Fleetwood)"
+   },
+   {
+    "partita": "Coventry City - Ipswich Town",
+    "ko": "21:00",
+    "mercato": "MultiEsiti 5 1-1/2-1/1-2/2-2",
+    "p": 0.352,
+    "esatto": "1-1",
+    "note": "forma 4/10; Coventry senza Awoniyi, Wright, Amenda, Woolfenden, Eccles (3 fonti)"
+   },
+   {
+    "partita": "Crawley Town - Port Vale",
+    "ko": "20:45",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.346,
+    "esatto": "1-1",
+    "note": "forma 3/10; nessuna assenza su TM"
+   },
+   {
+    "partita": "Newport County - Walsall",
+    "ko": "20:45",
+    "mercato": "MultiEsiti 5 1-1/2-1/1-2/2-2",
+    "p": 0.328,
+    "esatto": "1-1",
+    "note": "forma 3/10; TM: Crole (Newport)"
+   }
+  ],
+  "p_striscia": 0.0054,
+  "escluse_per_forma": [
+   "Oldham-Bristol Rovers (1/10)",
+   "Burton-Wigan (1/10)",
+   "Bradford-MK Dons (2/10, Bradford 7-0 4-0 3-0)",
+   "Chesterfield-Exeter (Chesterfield 18 gol in 5)",
+   "Dunfermline-Arbroath ME4 (2/10)",
+   "Accrington-Crewe (2/10)",
+   "Inter-Genoa ME4 casa (Inter 4+ gol 25,7%)"
+  ],
+  "riserva": "Barnsley - Wycombe MultiEsiti 5 (0,320, forma 4/10)",
+  "metodo": "probabilità tarate dell'app + controllo forma ultime 5 per squadra (ESPN) + assenze Transfermarkt/FotMob/LiveScore"
  }
 }
