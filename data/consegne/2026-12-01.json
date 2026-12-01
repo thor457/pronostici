@@ -341,5 +341,78 @@
   ],
   "riserva": "Barnsley - Wycombe MultiEsiti 5 (0,320, forma 4/10)",
   "metodo": "probabilità tarate dell'app + controllo forma ultime 5 per squadra (ESPN) + assenze Transfermarkt/FotMob/LiveScore"
+ },
+ "multipla_100_definitiva": {
+  "issued_at": "2026-12-01T18:13:33+00:00",
+  "stato": "PRE_XI",
+  "revisione_di": "multipla_100",
+  "motivo": "controllo forma ultime 5 (ESPN) e quote ESPN: tolte Bayern-Hertha (Bayern 1,2 gol a partita nelle ultime 5, Hertha 5 vittorie con 15-1, 8 assenze Bayern) e Barnet-Rotherham (mercato 58% vittoria contro 63% del modello, gamba più debole)",
+  "legs": [
+   {
+    "partita": "Internazionale - Genoa",
+    "ko": "21:00",
+    "mercato": "1 + Over 1,5",
+    "p": 0.68,
+    "esatto": "2-0"
+   },
+   {
+    "partita": "Almere City - VVSB",
+    "ko": "20:00",
+    "mercato": "1 + Over 2,5",
+    "p": 0.66,
+    "esatto": "3-0"
+   },
+   {
+    "partita": "Go Ahead Eagles - TOP Oss",
+    "ko": "21:00",
+    "mercato": "1 + Over 1,5",
+    "p": 0.67,
+    "esatto": "2-0"
+   },
+   {
+    "partita": "CD Extremadura - Real Betis",
+    "ko": "21:00",
+    "mercato": "2 + Over 1,5",
+    "p": 0.64,
+    "esatto": "0-2"
+   },
+   {
+    "partita": "Gimnástica Torrelavega - Alavés",
+    "ko": "21:00",
+    "mercato": "2 + Over 1,5",
+    "p": 0.6,
+    "esatto": "0-2"
+   },
+   {
+    "partita": "NAC Breda - SC Genemuiden",
+    "ko": "20:00",
+    "mercato": "1 + Over 2,5",
+    "p": 0.56,
+    "esatto": "3-0"
+   },
+   {
+    "partita": "Plymouth Argyle - Bromley",
+    "ko": "20:45",
+    "mercato": "1 + Over 1,5",
+    "p": 0.53,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Reading - Doncaster Rovers",
+    "ko": "21:00",
+    "mercato": "1 + Over 1,5",
+    "p": 0.52,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Dunfermline Athletic - Arbroath",
+    "ko": "20:45",
+    "mercato": "1 + Over 1,5",
+    "p": 0.52,
+    "esatto": "2-0"
+   }
+  ],
+  "prob_tutte": 0.0093,
+  "quota_equa": 108
  }
 }
