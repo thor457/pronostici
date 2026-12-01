@@ -22,7 +22,10 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAGUES = ['I1', 'I2', 'E0', 'E1', 'E2', 'E3', 'EC', 'SP1', 'SP2', 'D1', 'D2', 'F1', 'F2', 'N1', 'B1', 'P1', 'T1', 'G1', 'SC0', 'SC1', 'SC2', 'SC3']
 SEASONS = ['2122', '2223', '2324', '2425', '2526', '2627']
-TRAIN = {'2122', '2223', '2324'}
+NEW = ['BRA', 'ARG', 'USA', 'MEX', 'JPN', 'NOR', 'SWE', 'DNK', 'POL', 'ROU', 'AUT', 'SWZ', 'IRL', 'CHN', 'FIN', 'RUS']  # campionati extraeuropei e altri (solo risultati, niente tiri in porta)
+NEW_FROM = 2019
+SPLIT = dt.datetime(2024, 7, 1)  # addestramento prima, verifica dopo (mai visto dal modello)
+NOSOT = set(NEW)
 K = 8  # punteggi 0..7 per squadra
 FACT = [math.factorial(i) for i in range(K)]
 
@@ -63,9 +66,54 @@ def load(cache):
                 odds = [num(r.get(c)) for c in ('PSCH', 'PSCD', 'PSCA')]
                 if not all(odds): odds = [num(r.get(c)) for c in ('AvgH', 'AvgD', 'AvgA')]
                 rows.append(dict(lg=lg, ss=ss, d=dd, h=r['HomeTeam'].strip(), a=r['AwayTeam'].strip(), hg=int(hg), ag=int(ag),
-                                 hst=num(r.get('HST')), ast=num(r.get('AST')), odds=odds if all(odds) else None))
+                                 hst=num(r.get('HST')), ast=num(r.get('AST')), hs=num(r.get('HS')), as_=num(r.get('AS')), odds=odds if all(odds) else None))
+    for c in NEW:
+        p = os.path.join(cache, 'new_%s.csv' % c)
+        if not (os.path.exists(p) and time.time() - os.path.getmtime(p) < 6 * 3600 and os.path.getsize(p) > 1000):
+            r0 = subprocess.run(['curl', '-sL', '-m', '60', 'https://www.football-data.co.uk/new/%s.csv' % c], capture_output=True)
+            if r0.returncode == 0 and r0.stdout[:40].count(b',') > 3: open(p, 'wb').write(r0.stdout)
+        if not os.path.exists(p): continue
+        for r in csv.DictReader(io.StringIO(open(p, encoding='utf-8-sig', errors='replace').read())):
+            hg, ag = num(r.get('HG')), num(r.get('AG'))
+            try: dd = dt.datetime.strptime(r.get('Date', ''), '%d/%m/%Y' if len(r.get('Date', '').split('/')[-1]) == 4 else '%d/%m/%y')
+            except Exception: continue
+            if dd.year < NEW_FROM or hg is None or ag is None or not r.get('Home'): continue
+            odds = [num(r.get(c2)) for c2 in ('PSCH', 'PSCD', 'PSCA')]
+            if not all(odds): odds = [num(r.get(c2)) for c2 in ('AvgCH', 'AvgCD', 'AvgCA')]
+            rows.append(dict(lg=c, ss=str(r.get('Season', '')).strip(), d=dd, h=r['Home'].strip(), a=r['Away'].strip(), hg=int(hg), ag=int(ag), hst=None, ast=None, hs=None, as_=None, odds=odds if all(odds) else None))
     rows.sort(key=lambda x: (x['d'], x['lg']))
-    return rows
+    return quality(rows)
+
+
+QREP = {}
+
+
+def quality(rows):
+    """Controllo di qualita' prima di imparare: si scarta (o si mette da parte) tutto cio' che non e' certo."""
+    Q = defaultdict(int); out = []; seen = set(); played = {}
+    for r in rows:
+        if r['hg'] < 0 or r['ag'] < 0 or r['hg'] > 12 or r['ag'] > 12: Q['risultato impossibile'] += 1; continue
+        if not r['h'] or not r['a'] or r['h'] == r['a']: Q['squadre non valide'] += 1; continue
+        key = (r['lg'], r['d'].date(), r['h'], r['a'])
+        if key in seen: Q['partita doppia'] += 1; continue
+        seen.add(key)
+        clash = False
+        for tm in (r['h'], r['a']):
+            last = played.get((r['lg'], tm))
+            if last and (r['d'] - last).days < 2: clash = True
+        if clash: Q['squadra in campo 2 volte in 2 giorni'] += 1; continue
+        played[(r['lg'], r['h'])] = r['d']; played[(r['lg'], r['a'])] = r['d']
+        if r['hst'] is not None and r['ast'] is not None:
+            bad = r['hst'] > 30 or r['ast'] > 30 or (r.get('hs') is not None and r['hst'] > r['hs']) or (r.get('as_') is not None and r['ast'] > r['as_'])
+            if bad: Q['tiri in porta incoerenti (tolti, il risultato resta)'] += 1; r['hst'] = r['ast'] = None
+        out.append(r)
+    # campionati fermi: se l'ultimo referto e' vecchio mentre la stagione europea e' in corso, le forze non sono attuali
+    last = {}
+    for r in out: last[r['lg']] = max(last.get(r['lg'], r['d']), r['d'])
+    now = max(last.values()) if last else dt.datetime.now()
+    stale = sorted(lg for lg, d in last.items() if (now - d).days > 75 and not (lg in ('CHN', 'FIN', 'IRL', 'NOR', 'SWE', 'BRA', 'ARG', 'USA', 'JPN') and (now - d).days < 160))
+    QREP.clear(); QREP.update(dict(Q)); QREP['campionati fermi (esclusi dalle forze attuali)'] = stale; QREP['partite valide'] = len(out); QREP['ultimo referto'] = now.strftime('%Y-%m-%d')
+    return out
 
 
 def pois(l, k): return math.exp(-l) * l ** k / FACT[k]
@@ -135,8 +183,9 @@ def simulate(rows, P):
             return s
         H, A = st(r['h']), st(r['a'])
         season_teams[(lg, r['ss'])].update([r['h'], r['a']])
-        att_h = (1 - w_st) * H['a'] + w_st * H['sa']; def_a = (1 - w_st) * A['d'] + w_st * A['sd']
-        att_a = (1 - w_st) * A['a'] + w_st * A['sa']; def_h = (1 - w_st) * H['d'] + w_st * H['sd']
+        ws = 0.0 if lg in NOSOT else w_st
+        att_h = (1 - ws) * H['a'] + ws * H['sa']; def_a = (1 - ws) * A['d'] + ws * A['sd']
+        att_a = (1 - ws) * A['a'] + ws * A['sa']; def_h = (1 - ws) * H['d'] + ws * H['sd']
         lh = max(0.15, min(5.0, L['gh'] * att_h * def_a)); la = max(0.15, min(5.0, L['ga'] * att_a * def_h))
         if L['n'] >= 30:
             mu = L['gh'] + L['ga']; t = mu + P.get('st', 1.0) * (lh + la - mu); d = P.get('sd', 1.0) * (lh - la)
@@ -304,12 +353,92 @@ def search(tr, t0):
     return P, rho, dr
 
 
+import re, unicodedata
+AB = [(r"^ath madrid$|^atletico( de)? madrid$", "atleticomadrid"), (r"^ath bilbao$|^athletic( club)?( bilbao)?$", "athleticbilbao"), (r"^heart of midlothian$|^hearts$", "hearts"),
+      (r"^real sociedad (ii|b)$|^sociedad b$", "sociedadb"), (r"^real sociedad$", "sociedad"), (r"^rayo vallecano$", "vallecano"), (r"^real betis$", "betis"), (r"espanyol", "espanol"),
+      (r"^borussia monchengladbach$|^m ?gladbach$", "mgladbach"), (r"^borussia dortmund$", "dortmund"), (r"^bayer (04 )?leverkusen$", "leverkusen"), (r"^eintracht frankfurt$|^ein frankfurt$", "einfrankfurt"),
+      (r"^paris saint germain$|^paris sg$", "parissg"), (r"^sporting( cp| lisbon)?$|^sp lisbon$", "sportinglisbon"), (r"^sp braga$|^sporting braga$|^braga$", "braga"), (r"^vitoria( de)? guimaraes$", "guimaraes"),
+      (r"^inter( milan)?$", "inter"), (r"^ac milan$", "milan"), (r"^as roma$", "roma"), (r"^nott ?m forest$|^nottingham forest$", "nottmforest"), (r"^wolverhampton( wanderers)?$", "wolves"),
+      (r"^olympiacos$|^olympiakos$", "olympiakos"), (r"^aek( athens)?$", "aekathens"), (r"^(stade de|stade|fc|afc|cf|sc|cd|ud|sd|rc|ac|as|ss|us|sv|vfl|vfb|tsv|tsg|spvgg|1 fc|ogc|aj|ado|pec|nec|club|ca|se|cr|ec)\s+(?=\w{3})", ""),
+      (r"\bman\b", "manchester"), (r"\bst\b", "saint"), (r"\bsp\b", "sporting")]
+
+
+def nrm(n):
+    x = unicodedata.normalize('NFD', str(n or '')).encode('ascii', 'ignore').decode().lower()
+    x = re.sub(r"[^a-z0-9& ]", " ", x); x = re.sub(r"\s+", " ", x).strip()
+    for a, b in AB: x = re.sub(a, b, x)
+    return re.sub(r"[^a-z0-9]", "", x)
+
+
+def same(a, b):
+    a, b = nrm(a), nrm(b)
+    return a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)))
+
+
+def crosscheck(rows, R):
+    """Ogni risultato imparato dall'app (ESPN/365Scores) si confronta con il referto football-data, fonte indipendente.
+    Concorde = confermato da 2 fonti; discorde = quarantena (non si impara finche' non si chiarisce)."""
+    by = defaultdict(list)
+    for r in rows: by[r['d'].date()].append(r)
+    ok = bad = 0; quar = []; conf = []
+    for i, o in R.items():
+        if not o.get('r'): continue
+        try: kd = dt.datetime.utcfromtimestamp(o['k'] / 1000)
+        except Exception: continue
+        found = None
+        if not (o.get('fh') and o.get('fa') and o.get('fl')): continue  # solo abbinamenti esatti (nome del referto salvato dall'app), mai per somiglianza
+        for dd in (kd.date(), (kd - dt.timedelta(days=1)).date(), (kd + dt.timedelta(days=1)).date()):
+            for r in by.get(dd, []):
+                if r['lg'] == o['fl'] and r['h'] == o['fh'] and r['a'] == o['fa']: found = r; break
+            if found: break
+        if not found: continue
+        if [found['hg'], found['ag']] == list(o['r']): ok += 1; conf.append(i)
+        else: bad += 1; quar.append([i, o.get('h'), o.get('a'), o['r'], [found['hg'], found['ag']]])
+    return dict(confrontate=ok + bad, concordi=ok, discordi=bad, quarantena=[q[0] for q in quar], dettaglio=quar[:30], confermate=conf)
+
+
+def selftrain(R, quar, rho, dr, C):
+    """Autoaddestramento sulle partite registrate PRIMA del via dall'app e verificate dopo (mai su dati scritti dopo il risultato).
+    Impara: peso tra lettura storica e lettura app, scala dei gol, correzione della copertura per numero di punteggi, dove si sbaglia."""
+    L = [o for i, o in R.items() if o.get('r') and o.get('s') and o.get('p') and i not in quar and o.get('t', 0) < o.get('k', 0)]
+    n = len(L); res = dict(n=n, w=0.5, g=1.0, f={}, err={}, ll={})
+    if n < 15: return res
+    def M_of(lh, la): return apply_cal(matrix(lh, la, rho, dr), lh, la, C)
+    def ll(w, g):
+        t = 0.0
+        for o in L:
+            lh = g * ((1 - w) * o['s'][0] + w * o['p'][0]); la = g * ((1 - w) * o['s'][1] + w * o['p'][1])
+            t += math.log(max(1e-9, M_of(lh, la)[min(K - 1, o['r'][0])][min(K - 1, o['r'][1])]))
+        return t / n
+    best = max(((ll(w / 10, 1.0), w / 10) for w in range(11)))
+    res['ll'] = {'storico': round(ll(0, 1), 4), 'app': round(ll(1, 1), 4), 'migliore': round(best[0], 4)}
+    gb = max(((ll(best[1], g), g) for g in (0.88, 0.94, 1.0, 1.06, 1.12)))
+    sh = n / (n + 150.0)  # pochi casi = si resta vicini alla partenza (media 50/50, scala 1)
+    res['w'] = round(0.5 + sh * (best[1] - 0.5), 3); res['g'] = round(1 + sh * (gb[1] - 1), 3); res['w_grezzo'] = best[1]; res['g_grezzo'] = gb[1]
+    hits = defaultdict(float); pred = defaultdict(float); E = defaultdict(lambda: [0, 0.0])
+    for o in L:
+        w, g = res['w'], res['g']; lh = g * ((1 - w) * o['s'][0] + w * o['p'][0]); la = g * ((1 - w) * o['s'][1] + w * o['p'][1]); M = M_of(lh, la)
+        cells = sorted(((M[i][j], i, j) for i in range(K) for j in range(K)), reverse=True); hg, ag = min(K - 1, o['r'][0]), min(K - 1, o['r'][1]); acc = 0.0; inS = False
+        for k in range(1, 7):
+            acc += cells[k - 1][0]; inS = inS or (cells[k - 1][1], cells[k - 1][2]) == (hg, ag)
+            if k >= 2: hits[k] += inS; pred[k] += acc
+        S6 = [(i, j) for _, i, j in cells[:6]]; mx = max(i + j for i, j in S6)
+        cats = {'piu gol del previsto': lambda i, j: i + j > mx, 'vittoria casa fuori insieme': lambda i, j: i > j and i + j <= mx, 'vittoria ospite fuori insieme': lambda i, j: i < j and i + j <= mx, 'pareggio fuori insieme': lambda i, j: i == j and i + j <= mx}
+        for nm, f in cats.items():
+            E[nm][1] += sum(M[i][j] for i in range(K) for j in range(K) if (i, j) not in S6 and f(i, j))
+            if (hg, ag) not in S6 and f(hg, ag): E[nm][0] += 1
+    res['f'] = {k: round(max(0.85, min(1.15, (hits[k] + 60 * pred[k] / n) / (pred[k] + 60 * pred[k] / n))), 3) for k in hits}
+    res['cop'] = {k: [round(hits[k] / n, 4), round(pred[k] / n, 4)] for k in hits}
+    res['err'] = {k: [int(v[0]), round(v[1], 1)] for k, v in E.items()}
+    return res
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     cache = args[0] if args else os.path.join(ROOT, '.cache_fd')
     os.makedirs(cache, exist_ok=True); t0 = time.time()
     rows = load(cache); print('partite caricate', len(rows), '%.0fs' % (time.time() - t0))
-    tr = [r for r in rows if r['ss'] in TRAIN]
+    tr = [r for r in rows if r['d'] < SPLIT]
     old = None
     try:
         old = json.load(open(os.path.join(ROOT, 'state', 'strisce.json')))
@@ -321,7 +450,7 @@ def main():
     else:
         P, rho, dr = search(tr, t0); tsearch = int(time.time() * 1000)
     simA, _, _ = simulate(rows, P)
-    simTr = [x for x in simA if x[0]['ss'] in TRAIN]; simTe = [x for x in simA if x[0]['ss'] not in TRAIN]
+    simTr = [x for x in simA if x[0]['d'] < SPLIT]; simTe = [x for x in simA if x[0]['d'] >= SPLIT]
     C = fit_cal2(simTr, rho, dr)
     # 2) verifica sulle stagioni mai viste: senza e con la taratura per cella
     e0, _ = evaluate(simTe, rho, dr, None, 'verifica senza taratura')
@@ -341,11 +470,26 @@ def main():
     cur = SEASONS[-1]
     lastss = {}
     for r in rows: lastss[(r['lg'], r['h'])] = r['ss']; lastss[(r['lg'], r['a'])] = r['ss']
-    teams = {tm: [lg, round(v['a'], 4), round(v['d'], 4), round(v['sa'], 4), round(v['sd'], 4)] for (lg, tm), v in T.items() if lastss.get((lg, tm)) == cur}
+    stale = set(QREP.get('campionati fermi (esclusi dalle forze attuali)', []))
+    curs = {}
+    for r in rows: curs[r['lg']] = r['ss']
+    teams = {}
+    for (lg, tm), v in T.items():
+        if not (lastss.get((lg, tm)) == curs.get(lg) and lg not in stale): continue
+        key = tm if tm not in teams else '%s (%s)' % (tm, lg)
+        teams[key] = [lg, round(v['a'], 4), round(v['d'], 4), round(v['sa'] if lg not in NOSOT else v['a'], 4), round(v['sd'] if lg not in NOSOT else v['d'], 4)]
+    _unused = {tm: [lg, round(v['a'], 4), round(v['d'], 4), round(v['sa'] if lg not in NOSOT else v['a'], 4), round(v['sd'] if lg not in NOSOT else v['d'], 4)] for (lg, tm), v in T.items() if lastss.get((lg, tm)) == curs.get(lg) and lg not in stale}
     lgs = {lg: [round(L['gh'], 4), round(L['ga'], 4)] for lg, L in LG.items()}
     out = dict(t=int(time.time() * 1000), tsearch=tsearch, partite=len(rows), unc=list(UNC), addestramento=len(simTr), verifica=len(simTe), P=P, rho=rho, dr=dr,
                cal=Cfull, usaTaratura=useC, ll=dict(esatti_senza=e0['ll_exact'], esatti_con=e1['ll_exact'], uno_x_due=E['ll_1x2'], mercato=E['ll_1x2_mkt']),
                rel=E['rel'], strisce=ST, teams=teams, leagues=lgs)
+    R = {}
+    try: R = json.load(open(os.path.join(ROOT, 'state', 'state.json'))).get('strRec') or {}
+    except Exception as e: print('   registrazioni app non lette:', e)
+    cc = crosscheck(rows, R); out['controllo'] = {k: v for k, v in cc.items() if k != 'confermate'}; out['confermate2'] = cc['confermate']
+    out['auto'] = selftrain(R, set(cc['quarantena']), rho, dr, Cfull if useC else None); out['qualita'] = dict(QREP)
+    print('qualita dati:', QREP); print('controllo incrociato:', out['controllo']['confrontate'], 'concordi', out['controllo']['concordi'], 'discordi', out['controllo']['discordi'])
+    print('autoaddestramento:', {k: v for k, v in out['auto'].items() if k in ('n', 'w', 'g', 'f', 'll')})
     p = os.path.join(ROOT, 'state', 'strisce.json'); json.dump(out, open(p, 'w'), separators=(',', ':'))
     print('scritto', p, '%.0fs' % (time.time() - t0))
     return out

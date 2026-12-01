@@ -37,6 +37,7 @@ def phone_slim(S):
     for k in ('xi', 'cp', 'tipA', 'news', 'refOf'): O[k] = {i: v for i, v in (S.get(k) or {}).items() if i in ids}
     V = S.get('ver') or {}; O['ver'] = dict(sorted(V.items(), key=lambda x: -(x[1].get('t') or 0) if isinstance(x[1], dict) else 0)[:250])
     O['audits'] = (S.get('audits') or [])[:60]
+    O['strRec'] = {i: v for i, v in (S.get('strRec') or {}).items() if isinstance(v, dict) and (v.get('k') or 0) > now - 7 * 864e5}  # il riepilogo di tutto e' in strisce.json
     O['players'] = {k: v for k, v in (S.get('players') or {}).items() if isinstance(v, list) and (v[0] or 0) >= 3}
     O['fmP'] = {k: v for k, v in (S.get('fmP') or {}).items() if isinstance(v, dict) and now - (v.get('t') or 0) < 864e5}
     O['lamPre'] = {k: v for k, v in (S.get('lamPre') or {}).items() if isinstance(v, list) and now - (v[3] if len(v) > 3 else v[2]) < 2 * 864e5}
@@ -108,6 +109,8 @@ async def main():
         await pg.add_init_script('window.__CLOUD=true; window.__PRELOAD_S=' + prev + ';')
         await pg.goto('file://' + os.path.join(ROOT, 'index.html')); await pg.wait_for_timeout(4000)
         await pg.evaluate("()=>{const s=window.__S();s.settings=s.settings||{};s.settings.updUrl='https://127.0.0.1/none';s.cloud={chk:Date.now()+9e12}}")
+        try: await pg.evaluate('s=>{window.STX=JSON.parse(s)}', open(os.path.join(ROOT, 'state', 'strisce.json')).read())  # storico delle strisce appena riaddestrato
+        except Exception as e: print('  storico strisce non caricato nell app:', e)
         left = lambda: MIN * 60 - (time.time() - t0)
         SNAPN = "(()=>{const S=window.__S();return 'pronostici in archivio '+Object.keys(S.snap||{}).length+', verificati '+Object.keys(S.ver||{}).length})()"
         async def ev(js, tmo=600):
@@ -147,6 +150,8 @@ async def main():
           const C=T.covStep(LL); const ds=Object.keys(C).sort().slice(-3); return n+' verificate su '+F.length+' · copertura '+ds.map(d=>d+': '+JSON.stringify(C[d])).join(' | ')}""" % int(MIN * 60 * 1000 * 0.25), 1500)
         print('  ', r)
         print('   ', await ev(SNAPN))
+        print('4c. strisce multiesito: registrazione prima del via di tutte le partite con storico (prossimi 3 giorni) e verifica di quelle finite (ultimi 3)')
+        print('  ', await ev("async()=>JSON.stringify(await window.__T.strStep())", 900))
         print('4b. ripasso stagioni 2025-26 e 2026-27 (pre-pronostico e confronto)')
         t1=time.time()
         while left() > MIN*60*0.25 and time.time()-t1 < MIN*60*0.35:
