@@ -164,7 +164,7 @@ def simulate(rows, P):
     season_teams = defaultdict(set)
     out = []
     for r in rows:
-        lg = r['lg']; L = LG.setdefault(lg, dict(gh=1.45, ga=1.15, sh=4.6, sa=3.8, n=0, ss=r['ss']))
+        lg = r['lg']; L = LG.setdefault(lg, dict(gh=1.45, ga=1.15, sh=4.6, sa=3.8, th=13.0, ta=10.5, n=0, ss=r['ss']))
         if L['ss'] != r['ss']:
             # nuova stagione: le forze ripartono verso la media, chi non c'era parte piu' debole
             prev = season_teams[(lg, L['ss'])]
@@ -178,22 +178,24 @@ def simulate(rows, P):
             s = T.get((lg, tm))
             if s is None:
                 new = L.get('prev') and tm not in L['prev']
-                s = dict(a=P['prom_a'] if new else 1.0, d=P['prom_d'] if new else 1.0, sa=P['prom_a'] if new else 1.0, sd=P['prom_d'] if new else 1.0, w=n0, t=r['d'])
+                s = dict(a=P['prom_a'] if new else 1.0, d=P['prom_d'] if new else 1.0, sa=P['prom_a'] if new else 1.0, sd=P['prom_d'] if new else 1.0, sha=P['prom_a'] if new else 1.0, shd=P['prom_d'] if new else 1.0, w=n0, t=None)
                 T[(lg, tm)] = s
             return s
         H, A = st(r['h']), st(r['a'])
         season_teams[(lg, r['ss'])].update([r['h'], r['a']])
-        ws = 0.0 if lg in NOSOT else w_st
-        att_h = (1 - ws) * H['a'] + ws * H['sa']; def_a = (1 - ws) * A['d'] + ws * A['sd']
-        att_a = (1 - ws) * A['a'] + ws * A['sa']; def_h = (1 - ws) * H['d'] + ws * H['sd']
-        lh = max(0.15, min(5.0, L['gh'] * att_h * def_a)); la = max(0.15, min(5.0, L['ga'] * att_a * def_h))
+        ws = 0.0 if lg in NOSOT else w_st; wh = 0.0 if lg in NOSOT else P.get('wsh', 0.0); wg = 1 - ws - wh
+        att_h = wg * H['a'] + ws * H['sa'] + wh * H['sha']; def_a = wg * A['d'] + ws * A['sd'] + wh * A['shd']
+        att_a = wg * A['a'] + ws * A['sa'] + wh * A['sha']; def_h = wg * H['d'] + ws * H['sd'] + wh * H['shd']
+        rh = 7 if H['t'] is None else min(7, (r['d'] - H['t']).days); ra = 7 if A['t'] is None else min(7, (r['d'] - A['t']).days)
+        rf = math.exp(P.get('rest', 0.0) * (max(2, rh) - max(2, ra))) if P.get('rest') else 1.0
+        lh = max(0.15, min(5.0, L['gh'] * att_h * def_a * rf)); la = max(0.15, min(5.0, L['ga'] * att_a * def_h / rf))
         if L['n'] >= 30:
             mu = L['gh'] + L['ga']; t = mu + P.get('st', 1.0) * (lh + la - mu); d = P.get('sd', 1.0) * (lh - la)
             out.append((r, max(0.15, (t + d) / 2), max(0.15, (t - d) / 2)))
         # aggiornamento con il risultato (dopo la previsione)
         for s, gf, ga, sf, sa_, egf, ega, esf, esa in ((H, r['hg'], r['ag'], r['hst'], r['ast'], L['gh'] * def_a, L['ga'] * att_a / max(.3, def_h) * def_h, L['sh'], L['sa']),
                                                        (A, r['ag'], r['hg'], r['ast'], r['hst'], L['ga'] * def_h, L['gh'] * att_h / max(.3, def_a) * def_a, L['sa'], L['sh'])):
-            days = max(0.0, (r['d'] - s['t']).days); dec = math.exp(-lam * days); s['w'] = s['w'] * dec + 1; s['t'] = r['d']
+            days = max(0.0, (r['d'] - s['t']).days) if s['t'] is not None else 0.0; dec = math.exp(-lam * days); s['w'] = s['w'] * dec + 1; s['t'] = r['d']
             g = 1 / s['w']
             opp_d = def_a if s is H else def_h; opp_a = att_a if s is H else att_h
             base_f = L['gh'] if s is H else L['ga']; base_a = L['ga'] if s is H else L['gh']
@@ -202,7 +204,12 @@ def simulate(rows, P):
             if sf is not None and sa_ is not None:
                 bsf = L['sh'] if s is H else L['sa']; bsa = L['sa'] if s is H else L['sh']
                 s['sa'] += g * (min(4, sf / max(0.5, bsf * opp_d)) - s['sa']); s['sd'] += g * (min(4, sa_ / max(0.5, bsa * opp_a)) - s['sd'])
+            hs_, as2 = (r.get('hs'), r.get('as_')) if s is H else (r.get('as_'), r.get('hs'))
+            if hs_ is not None and as2 is not None:
+                bf = L['th'] if s is H else L['ta']; ba = L['ta'] if s is H else L['th']
+                s['sha'] += g * (min(4, hs_ / max(1.0, bf * opp_d)) - s['sha']); s['shd'] += g * (min(4, as2 / max(1.0, ba * opp_a)) - s['shd'])
         a = 0.01; L['gh'] += a * (r['hg'] - L['gh']); L['ga'] += a * (r['ag'] - L['ga']); L['n'] += 1
+        if r.get('hs') is not None and r.get('as_') is not None: L['th'] += a * (r['hs'] - L['th']); L['ta'] += a * (r['as_'] - L['ta'])
         if r['hst'] is not None and r['ast'] is not None: L['sh'] += a * (r['hst'] - L['sh']); L['sa'] += a * (r['ast'] - L['sa'])
     return out, T, LG
 
@@ -297,6 +304,24 @@ def evaluate(sim, rho, dr, C, label):
     n = len(sim)
     return dict(label=label, n=n, ll_exact=ll / n, ll_1x2=ll1 / n, ll_1x2_mkt=(ll_mkt / n_mkt if n_mkt else None),
                 rel={'%s%d|%d' % k: [v[0], round(v[1] / v[0], 4), round(v[2] / v[0], 4)] for k, v in rel.items() if v[0]}), legs
+
+
+def multi_eval(sim, rho, dr, C):
+    """Mercati multiesito DAZN: per ogni partita l'esito piu' probabile tra i 58 (un solo esito per partita), verificato sulle stagioni mai viste."""
+    import mercati_multi as MM
+    OUT = MM.outcomes(); rel = defaultdict(lambda: [0, 0.0, 0]); bym = defaultdict(lambda: [0, 0]); legs = []
+    for r, lh, la in sim:
+        M = apply_cal(matrix(lh, la, rho, dr), lh, la, C); hg, ag = r['hg'], r['ag']
+        best = None
+        for m, lab, f in OUT:
+            p = sum(M[i][j] for i in range(K) for j in range(K) if f(i, j))
+            if best is None or p > best[0]: best = (p, m, lab, f)
+        p, m, lab, f = best; hit = bool(f(hg, ag)); b = min(9, int(p * 20) // 2 * 2 // 2) if False else min(19, int(p * 20))
+        rel[b][0] += 1; rel[b][1] += p; rel[b][2] += hit; bym[m + ' · ' + lab][0] += 1; bym[m + ' · ' + lab][1] += hit
+        legs.append((r['d'], r['lg'], {'B': (p, hit)}, r))
+    R = {'B|%d' % k: [v[0], round(v[1] / v[0], 4), round(v[2] / v[0], 4)] for k, v in rel.items()}
+    top = sorted(bym.items(), key=lambda x: -x[1][0])[:15]
+    return R, legs, [[k, v[0], round(v[1] / v[0], 4)] for k, v in top]
 
 
 def strips(legs, key, N, min_p=0.0):
@@ -427,6 +452,13 @@ def selftrain(R, quar, rho, dr, C):
         for nm, f in cats.items():
             E[nm][1] += sum(M[i][j] for i in range(K) for j in range(K) if (i, j) not in S6 and f(i, j))
             if (hg, ag) not in S6 and f(hg, ag): E[nm][0] += 1
+    import mercati_multi as MM
+    OUT = MM.outcomes(); bh = bp = 0.0
+    for o in L:
+        w, g = res['w'], res['g']; lh = g * ((1 - w) * o['s'][0] + w * o['p'][0]); la = g * ((1 - w) * o['s'][1] + w * o['p'][1]); M = M_of(lh, la)
+        best = max(((sum(M[i][j] for i in range(K) for j in range(K) if f(i, j)), f) for m, lab, f in OUT), key=lambda x: x[0])
+        bp += best[0]; bh += bool(best[1](o['r'][0], o['r'][1]))
+    res['fb'] = round(max(0.85, min(1.15, (bh + 60 * bp / n) / (bp + 60 * bp / n))), 3); res['multi'] = [int(bh), round(bp, 1)]
     res['f'] = {k: round(max(0.85, min(1.15, (hits[k] + 60 * pred[k] / n) / (pred[k] + 60 * pred[k] / n))), 3) for k in hits}
     res['cop'] = {k: [round(hits[k] / n, 4), round(pred[k] / n, 4)] for k in hits}
     res['err'] = {k: [int(v[0]), round(v[1], 1)] for k, v in E.items()}
@@ -464,6 +496,9 @@ def main():
     for key in ['L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'D2', 'D3', 'D4']:
         for N in (2, 3, 5, 10, 20):
             ST['%s|%d' % (key, N)] = strips(legs, key, N)
+    MR, mlegs, mtop = multi_eval(simTe, rho, dr, C if useC else None)
+    MS = {'B|%d' % N: strips(mlegs, 'B', N) for N in (1, 2, 3, 4, 5, 8, 10)}
+    print('multiesito DAZN: esito migliore per partita', {k: v for k, v in MS.items()}); print('esiti scelti piu spesso', mtop[:8])
     # taratura finale per l'app: si rifa' su TUTTE le stagioni (continuo), restando verificata sopra
     Cfull = fit_cal2(simA, rho, dr) if useC else {}
     _, T, LG = simulate(rows, P)
@@ -482,7 +517,7 @@ def main():
     lgs = {lg: [round(L['gh'], 4), round(L['ga'], 4)] for lg, L in LG.items()}
     out = dict(t=int(time.time() * 1000), tsearch=tsearch, partite=len(rows), unc=list(UNC), addestramento=len(simTr), verifica=len(simTe), P=P, rho=rho, dr=dr,
                cal=Cfull, usaTaratura=useC, ll=dict(esatti_senza=e0['ll_exact'], esatti_con=e1['ll_exact'], uno_x_due=E['ll_1x2'], mercato=E['ll_1x2_mkt']),
-               rel=E['rel'], strisce=ST, teams=teams, leagues=lgs)
+               rel=E['rel'], strisce=ST, mrel=MR, mstrisce=MS, mtop=mtop, teams=teams, leagues=lgs)
     R = {}
     try: R = json.load(open(os.path.join(ROOT, 'state', 'state.json'))).get('strRec') or {}
     except Exception as e: print('   registrazioni app non lette:', e)
