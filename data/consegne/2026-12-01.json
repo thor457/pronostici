@@ -1,0 +1,56 @@
+{
+ "giornata": "2026-12-01",
+ "issued_at": "2026-12-01T15:52:04+00:00",
+ "xi": "PRE_XI (formazioni ufficiali non ancora uscite; ricontrollo alle 19:55)",
+ "strisce_multiesito": [
+  {
+   "id": "strisce_2026-12-01_21",
+   "tipo": "striscia multiesito DAZN (un esito per partita)",
+   "prob_striscia": 0.149,
+   "legs": [
+    {
+     "partita": "Notts County - AFC Wimbledon",
+     "kickoff": "2026-12-01T20:45+01:00",
+     "lega": "League One",
+     "mercato": "MultiEsiti 4",
+     "esito": "0-0/1-1/0-1/1-0",
+     "punteggi": [
+      "0-0",
+      "1-1",
+      "0-1",
+      "1-0"
+     ],
+     "p": 0.413,
+     "esatto_principale": "1-0",
+     "alternativa": "MultiEsiti 1 1-0/2-0/2-1 (32%)",
+     "motivo": "gol attesi 1,51-0,93; storico e app concordano; Wimbledon attacco -34% gol rispetto alla media; mercato stessa lettura del segno (scarto 2%)",
+     "perde_se": "Notts vince di 2+ gol (2-0 9%, 3-0 5%) o 2-1 (10%) o partita aperta (2-2 5%)"
+    },
+    {
+     "partita": "Coventry City - Ipswich Town",
+     "kickoff": "2026-12-01T21:00+01:00",
+     "lega": "Premier League",
+     "mercato": "MultiEsiti 5",
+     "esito": "1-1/2-1/1-2/2-2",
+     "punteggi": [
+      "1-1",
+      "2-1",
+      "1-2",
+      "2-2"
+     ],
+     "p": 0.363,
+     "esatto_principale": "1-1",
+     "alternativa": "MultiEsiti 4 0-0/1-1/0-1/1-0 (35%)",
+     "motivo": "gol attesi 1,52-1,34; entrambe le difese concedono più della media (+24%, +29%); Ipswich ultime 5: 1-1, 2-2, 1-2, 0-2, 2-2; Coventry senza Haji Wright e Awoniyi (365Scores)",
+     "perde_se": "una squadra non segna (1-0 9%, 0-1 7%, 0-0 6%, 2-0 6%) o partita da 4+ gol non in pari"
+    }
+   ],
+   "fonti": [
+    "football-data.co.uk (77.194 referti)",
+    "ESPN summary (classifica, ultime 5, precedenti)",
+    "365Scores (indisponibili Coventry)",
+    "modello app Pronostici Pro"
+   ]
+  }
+ ]
+}
