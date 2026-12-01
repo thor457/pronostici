@@ -37,6 +37,7 @@ def phone_slim(S):
     for k in ('xi', 'cp', 'tipA', 'news', 'refOf'): O[k] = {i: v for i, v in (S.get(k) or {}).items() if i in ids}
     V = S.get('ver') or {}; O['ver'] = dict(sorted(V.items(), key=lambda x: -(x[1].get('t') or 0) if isinstance(x[1], dict) else 0)[:250])
     O['audits'] = (S.get('audits') or [])[:60]
+    O['fx'] = {i: v for i, v in (S.get('fx') or {}).items() if isinstance(v, dict) and (v.get('t') or 0) > now - 36 * 3600e3}
     O['fmw'] = {i: v for i, v in (S.get('fmw') or {}).items() if isinstance(v, dict) and (v.get('t') or 0) > now - 36 * 3600e3}
     O['strRec'] = {i: v for i, v in (S.get('strRec') or {}).items() if isinstance(v, dict) and (v.get('k') or 0) > now - 7 * 864e5}  # il riepilogo di tutto e' in strisce.json
     O['players'] = {k: v for k, v in (S.get('players') or {}).items() if isinstance(v, list) and (v[0] or 0) >= 3}
@@ -153,6 +154,14 @@ async def main():
             await pg.evaluate("(R)=>{const S=window.__S();S.fmw=S.fmw||{};Object.assign(S.fmw,R);const lim=Date.now()-2*864e5;Object.keys(S.fmw).forEach(k=>{if((S.fmw[k].t||0)<lim)delete S.fmw[k]})}", R)
             print('   ', len(E), 'partite cercate,', len(R), 'trovate su FotMob;', sum(1 for r in R.values() if r.get('assenze_valide')), 'con indisponibili affidabili;', sum(1 for r in R.values() if r.get('confermata')), 'con formazioni ufficiali')
         except Exception as e: print('   FotMob non letto:', e)
+        print('2e. fonti aggiuntive: Transfermarkt (infortunati per campionato) e LiveScore (formazioni, infortunati e squalificati per partita)')
+        try:
+            import fonti_extra
+            E2 = [e for e in (E if 'E' in dir() else []) if e.get('fl')]
+            RX = fonti_extra.collect(E2)
+            await pg.evaluate("(R)=>{const S=window.__S();S.fx=S.fx||{};Object.assign(S.fx,R);const lim=Date.now()-2*864e5;Object.keys(S.fx).forEach(k=>{if((S.fx[k].t||0)<lim)delete S.fx[k]})}", RX)
+            print('   ', len(E2), 'partite;', len(RX), 'con dati;', fonti_extra.LAST)
+        except Exception as e: print('   fonti aggiuntive non lette:', e)
         print('3. formazioni ufficiali'); print('  ', await ev("async()=>{await window.__T.pollLU(); return Object.keys(window.__S().lu||{}).length}", 300))
         print('   ', await ev(SNAPN))
         print('4. verifica e audit di tutte le partite finite (ieri l\'altro, ieri, oggi), prima e dopo le ufficiali')
