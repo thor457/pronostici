@@ -414,5 +414,116 @@
   ],
   "prob_tutte": 0.0093,
   "quota_equa": 108
+ },
+ "multipla_100_finale": {
+  "issued_at": "2026-12-01T18:16:13+00:00",
+  "stato": "DEFINITIVA sui dati; XI ufficiali non ancora pubblicati alle 19:20 (FotMob, LiveScore)",
+  "revisione_di": "multipla_100_definitiva",
+  "modifiche": [
+   "Reading: Over 2,5 (modello 61%, forma 9/10 Over, mercato linea 3,5) al posto di 1 + Over 1,5 (52%)",
+   "Go Ahead: 1 + Over 2,5 (57%; mercato linea 3,5, vittoria 84%) al posto di 1 + Over 1,5"
+  ],
+  "legs": [
+   {
+    "partita": "Almere City - VVSB",
+    "ko": "20:00",
+    "mercato": "1 + Over 2,5",
+    "p": 0.66,
+    "esatto": "3-0"
+   },
+   {
+    "partita": "NAC Breda - SC Genemuiden",
+    "ko": "20:00",
+    "mercato": "1 + Over 2,5",
+    "p": 0.56,
+    "esatto": "3-0"
+   },
+   {
+    "partita": "Plymouth Argyle - Bromley",
+    "ko": "20:45",
+    "mercato": "1 + Over 1,5",
+    "p": 0.53,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Dunfermline Athletic - Arbroath",
+    "ko": "20:45",
+    "mercato": "1 + Over 1,5",
+    "p": 0.52,
+    "esatto": "2-0"
+   },
+   {
+    "partita": "Internazionale - Genoa",
+    "ko": "21:00",
+    "mercato": "1 + Over 1,5",
+    "p": 0.68,
+    "esatto": "2-0"
+   },
+   {
+    "partita": "Go Ahead Eagles - TOP Oss",
+    "ko": "21:00",
+    "mercato": "1 + Over 2,5",
+    "p": 0.57,
+    "esatto": "3-0"
+   },
+   {
+    "partita": "CD Extremadura - Real Betis",
+    "ko": "21:00",
+    "mercato": "2 + Over 1,5",
+    "p": 0.64,
+    "esatto": "0-2"
+   },
+   {
+    "partita": "Gimnástica Torrelavega - Alavés",
+    "ko": "21:00",
+    "mercato": "2 + Over 1,5",
+    "p": 0.6,
+    "esatto": "0-2"
+   },
+   {
+    "partita": "Reading - Doncaster Rovers",
+    "ko": "21:00",
+    "mercato": "Over 2,5",
+    "p": 0.61,
+    "esatto": "2-1"
+   }
+  ],
+  "prob_tutte": 0.0092,
+  "quota_equa": 108,
+  "regola_xi": "se l'XI ufficiale toglie 3+ titolari offensivi alla squadra favorita: gamba sostituita da Numancia - Athletic Club X2 + Over 1,5 (70%)"
+ },
+ "striscia_multiesiti_finale": {
+  "issued_at": "2026-12-01T18:16:13+00:00",
+  "revisione_di": "striscia_multiesiti_5",
+  "modifiche": [
+   "Crawley - Port Vale: MultiEsiti 5 1-1/2-1/1-2/2-2 al posto di MultiEsiti 4 basso (mercato Over 2,5 favorito, Goal 7/10 nella forma, Port Vale 4-2 4-2)"
+  ],
+  "legs": [
+   {
+    "partita": "Notts County - AFC Wimbledon",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.382
+   },
+   {
+    "partita": "Northampton Town - Fleetwood Town",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.356
+   },
+   {
+    "partita": "Coventry City - Ipswich Town",
+    "mercato": "MultiEsiti 5 1-1/2-1/1-2/2-2",
+    "p": 0.352
+   },
+   {
+    "partita": "Crawley Town - Port Vale",
+    "mercato": "MultiEsiti 5 1-1/2-1/1-2/2-2",
+    "p": 0.31
+   },
+   {
+    "partita": "Newport County - Walsall",
+    "mercato": "MultiEsiti 5 1-1/2-1/1-2/2-2",
+    "p": 0.328
+   }
+  ]
  }
 }
