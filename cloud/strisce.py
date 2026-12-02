@@ -25,7 +25,7 @@ SEASONS = ['2122', '2223', '2324', '2425', '2526', '2627']
 NEW = ['BRA', 'ARG', 'USA', 'MEX', 'JPN', 'NOR', 'SWE', 'DNK', 'POL', 'ROU', 'AUT', 'SWZ', 'IRL', 'CHN', 'FIN', 'RUS']  # campionati extraeuropei e altri (solo risultati, niente tiri in porta)
 NEW_FROM = 2019
 SPLIT = dt.datetime(2024, 7, 1)  # addestramento prima, verifica dopo (mai visto dal modello)
-NOSOT = set(NEW)
+NOSOT = set(NEW) | {'ITA3', 'NED2'}
 K = 8  # punteggi 0..7 per squadra
 FACT = [math.factorial(i) for i in range(K)]
 
@@ -81,6 +81,11 @@ def load(cache):
             odds = [num(r.get(c2)) for c2 in ('PSCH', 'PSCD', 'PSCA')]
             if not all(odds): odds = [num(r.get(c2)) for c2 in ('AvgCH', 'AvgCD', 'AvgCA')]
             rows.append(dict(lg=c, ss=str(r.get('Season', '')).strip(), d=dd, h=r['Home'].strip(), a=r['Away'].strip(), hg=int(hg), ag=int(ag), hst=None, ast=None, hs=None, as_=None, odds=odds if all(odds) else None))
+    try:  # Serie C ed Eerste Divisie da ESPN (football-data non le copre): solo risultati finiti nei 90', niente tiri in porta
+        import espn_storico as ES
+        so = lambda d: '%02d%02d' % ((d.year - 2000) if d.month >= 7 else (d.year - 2001), (d.year - 1999) if d.month >= 7 else (d.year - 2000))
+        rows += ES.rows(cache, so); rows += ES.rows_ls(cache, so); print('   storico ESPN/LiveScore', ES.LAST)
+    except Exception as e: print('   storico ESPN non letto:', e)
     rows.sort(key=lambda x: (x['d'], x['lg']))
     return quality(rows)
 
