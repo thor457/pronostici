@@ -385,5 +385,52 @@
   ],
   "p_striscia": 0.0292,
   "riserva": "CD Sabadell - Sporting Gijón ME4 basso 0,482 (assenze non verificate su fonti complete)"
+ },
+ "striscia_grandi_partite": {
+  "issued_at": "2026-12-02T14:16:02+00:00",
+  "stato": "PRE_XI",
+  "perimetro": "Premier League, LaLiga, DFB-Pokal, Coppa Italia, Scottish Premiership",
+  "legs": [
+   {
+    "partita": "Hull City - Nottingham Forest",
+    "ko": "20:30",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.445,
+    "esatto": "0-1"
+   },
+   {
+    "partita": "Liverpool - Sunderland",
+    "ko": "20:30",
+    "mercato": "MultiEsiti 4 2-0/2-1/3-0/3-1",
+    "p": 0.425,
+    "esatto": "2-0"
+   },
+   {
+    "partita": "Brentford - Arsenal",
+    "ko": "21:15",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.399,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Aston Villa - Everton",
+    "ko": "21:15",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.397,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "AFC Bournemouth - Brighton & Hove Albion",
+    "ko": "21:15",
+    "mercato": "MultiEsiti 5 1-1/2-1/1-2/2-2",
+    "p": 0.391,
+    "esatto": "1-1"
+   }
+  ],
+  "p_striscia": 0.0117,
+  "riserve": [
+   "Dundee - Celtic ME4 0-2/1-2/0-3/1-3 0,380",
+   "Newcastle - Manchester United ME5 0,369"
+  ]
  }
 }
