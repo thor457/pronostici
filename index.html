@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1420"><title>Pronostici Pro</title><script>window.__BUILT=1796202381;</script><!--compat __BUILT=17958621081796202381 __BUILT=17958646191796202381 __BUILT=17959481501796202381--><style>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1420"><title>Pronostici Pro</title><script>window.__BUILT=1796215679;</script><!--compat __BUILT=17958621081796215679 __BUILT=17958646191796215679 __BUILT=17959481501796215679--><style>
 .updb{position:fixed;left:10px;right:10px;bottom:76px;background:#0b1220f2;color:#fff;border:1px solid #ffffff22;border-radius:14px;padding:11px 13px;font-size:13px;z-index:998;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .rap{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.45;margin:0;color:var(--tx)}
 .xip{width:100%;height:auto;display:block;border-radius:12px;margin:6px 0;box-shadow:0 8px 20px #0004}
@@ -2240,14 +2240,14 @@ function strBest() { const A = (window.STX || {}).auto || {}, n = A.n || 0, w = 
 // spostare le probabilità 1/X/2 della matrice per il 75% verso quelle delle quote (senza margine), lasciando invariati i punteggi dentro ogni direzione,
 // migliora gli esatti (logloss 2,891→2,872 e 2,937→2,920), i multiesito (39,2→39,7% e 37,8→38,5%) e le combo «favorita + Over 1,5» sopra il 55% (62→67%).
 const STX_MA = 0.75;
-function stxMktDir(ev) { try { let R = null; const Q = typeof taOdds === 'function' ? taOdds(ev) : null, ok = k => Q && Q[k] && +Q[k].now > 1;
+function stxMktDir(ev) { try { let R = null, Q = null; try { Q = typeof taOdds === 'function' ? taOdds(ev) : null; } catch (e) { Q = null; } const ok = k => Q && Q[k] && +Q[k].now > 1;
     if (ok('1') && ok('X') && ok('2')) { const a = 1 / +Q['1'].now, x = 1 / +Q['X'].now, b = 1 / +Q['2'].now, s3 = a + x + b; R = { p: [a / s3, x / s3, b / s3], src: 'quote del giorno' }; }
-    const o = ev.odds && E.oddsProbs(ev.odds); if (!R && o && o.h > 0 && o.a > 0) R = { p: [o.h, o.d, o.a], src: (ev.odds.src || 'quote') };
+    const o = ev.odds && P.oddsProbs(ev.odds); if (!R && o && o.h > 0 && o.a > 0) R = { p: [o.h, o.d, o.a], src: (ev.odds.src || 'quote') };
     if (!R) return null;
     // gol totali: Over/Under (2,5 dal palinsesto quote; altrimenti la linea del bookmaker ESPN), senza margine
     if (ok('O2.5') && ok('U2.5')) { const ov = 1 / +Q['O2.5'].now, un = 1 / +Q['U2.5'].now; R.tot = { line: 2.5, p: ov / (ov + un) }; }
     else if (ev.odds && ev.odds.ou > 0 && ev.odds.ov > 1 && ev.odds.un > 1) { const ov = 1 / ev.odds.ov, un = 1 / ev.odds.un; R.tot = { line: ev.odds.ou, p: ov / (ov + un) }; }
-    return R; } catch (e) { } return null; }
+    return R; } catch (e) { try { console.warn('stxMktDir', e && e.message); } catch (x) { } } return null; }
 const STX_MT = 0.75; // gol totali verso le quote Over/Under (verifica 2/12/2026 su 18.181 partite con quote O/U: multiesito 39,3→40,9% e 38,1→39,0%)
 function stxReweight(M, MD) { const K = M.length, dirOf = (i, j) => i > j ? 0 : i === j ? 1 : 2; let A = M.map(r => r.slice()); const sum = f => { let s = 0; for (let i = 0; i < K; i++) for (let j = 0; j < K; j++) if (f(i, j)) s += A[i][j]; return s; };
   const p0 = [sum((i, j) => i > j), sum((i, j) => i === j), sum((i, j) => i < j)], t0 = MD.tot ? sum((i, j) => i + j > MD.tot.line) : null;
