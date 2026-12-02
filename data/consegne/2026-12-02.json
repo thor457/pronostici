@@ -593,5 +593,46 @@
    }
   ],
   "p_striscia": 0.0108
+ },
+ "multigol_casa_ospite_6": {
+  "issued_at": "2026-12-02T22:55:04+00:00",
+  "mercato": "Multigol casa 0-2 + Multigol ospite 0-2",
+  "legs": [
+   {
+    "partita": "Colón (Santa Fe) - Tristán Suárez",
+    "ko": "00:00",
+    "p": 0.854
+   },
+   {
+    "partita": "Deportivo Madryn - Atlanta",
+    "ko": "00:00",
+    "p": 0.827
+   },
+   {
+    "partita": "Cartaginés - Alajuelense",
+    "ko": "02:00",
+    "p": 0.782
+   },
+   {
+    "partita": "Boca Juniors - Platense",
+    "ko": "00:00",
+    "p": 0.77
+   },
+   {
+    "partita": "Grêmio - Mirassol",
+    "ko": "01:30",
+    "p": 0.752
+   },
+   {
+    "partita": "Once Caldas - Independiente Medellín",
+    "ko": "00:20",
+    "p": 0.751
+   }
+  ],
+  "p_tutte": 0.2402,
+  "escluse": [
+   "Guastatoya - Xelajú 78,4% ma forma contraria (4-0, 4-1)",
+   "Remo - Corinthians 75,8% forma 2/10"
+  ]
  }
 }
