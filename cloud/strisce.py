@@ -66,7 +66,8 @@ def load(cache):
                 odds = [num(r.get(c)) for c in ('PSCH', 'PSCD', 'PSCA')]
                 if not all(odds): odds = [num(r.get(c)) for c in ('AvgH', 'AvgD', 'AvgA')]
                 rows.append(dict(lg=lg, ss=ss, d=dd, h=r['HomeTeam'].strip(), a=r['AwayTeam'].strip(), hg=int(hg), ag=int(ag),
-                                 hst=num(r.get('HST')), ast=num(r.get('AST')), hs=num(r.get('HS')), as_=num(r.get('AS')), odds=odds if all(odds) else None))
+                                 hst=num(r.get('HST')), ast=num(r.get('AST')), hs=num(r.get('HS')), as_=num(r.get('AS')), odds=odds if all(odds) else None,
+                                 ou=next(([a, b] for a, b in ((num(r.get('PC>2.5')), num(r.get('PC<2.5'))), (num(r.get('AvgC>2.5')), num(r.get('AvgC<2.5'))), (num(r.get('P>2.5')), num(r.get('P<2.5'))), (num(r.get('Avg>2.5')), num(r.get('Avg<2.5')))) if a and b), None)))
     for c in NEW:
         p = os.path.join(cache, 'new_%s.csv' % c)
         if not (os.path.exists(p) and time.time() - os.path.getmtime(p) < 6 * 3600 and os.path.getsize(p) > 1000):
