@@ -551,5 +551,47 @@
   ],
   "p_striscia": 0.027,
   "striscia_3": 0.142
+ },
+ "striscia_notte_6": {
+  "issued_at": "2026-12-02T22:54:00+00:00",
+  "legs": [
+   {
+    "partita": "Colón (Santa Fe) - Tristán Suárez",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.582
+   },
+   {
+    "partita": "Deportivo Madryn - Atlanta",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.534
+   },
+   {
+    "partita": "Cartaginés - Alajuelense",
+    "ko": "02:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.457
+   },
+   {
+    "partita": "Boca Juniors - Platense",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.452
+   },
+   {
+    "partita": "Once Caldas - Independiente Medellín",
+    "ko": "00:20",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.42
+   },
+   {
+    "partita": "Grêmio - Mirassol",
+    "ko": "01:30",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.402
+   }
+  ],
+  "p_striscia": 0.0108
  }
 }
