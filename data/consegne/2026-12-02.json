@@ -186,5 +186,99 @@
   "Gabriel Jesus (non nell'XI probabile FotMob del Barcellona)",
   "Pau Torres (dato di tiri in porta non credibile per un difensore centrale)",
   "Jude Bellingham (squalificato secondo FotMob)"
- ]
+ ],
+ "multipla_100_v2": {
+  "issued_at": "2026-12-02T12:56:52+00:00",
+  "stato": "DEFINITIVA pre-XI (richiesta dell'utente: giocare subito)",
+  "sostituisce": "multipla_100",
+  "motivo": "mercato scelto partita per partita tra 45 tipi (esito, doppia, Over/Under, Goal, multigol, gol di squadra, combo) nella fascia di probabilità 55-70%, coerente con forma, assenze e quote",
+  "legs": [
+   {
+    "partita": "Heerenveen - De Treffers",
+    "ko": "18:45",
+    "mercato": "1 + Over 2,5",
+    "p": 0.654,
+    "esatto": "3-1"
+   },
+   {
+    "partita": "Real Sociedad - Real Madrid",
+    "ko": "19:00",
+    "mercato": "Goal",
+    "p": 0.623,
+    "esatto": "1-2"
+   },
+   {
+    "partita": "Always Ready - Blooming",
+    "ko": "20:00",
+    "mercato": "1 + Over 2,5",
+    "p": 0.681,
+    "esatto": "3-0"
+   },
+   {
+    "partita": "Liverpool - Sunderland",
+    "ko": "20:30",
+    "mercato": "Liverpool segna 2+ gol",
+    "p": 0.657,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Rangers - Dundee United",
+    "ko": "20:45",
+    "mercato": "Rangers vince e segna 2+",
+    "p": 0.655,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Dundee - Celtic",
+    "ko": "20:45",
+    "mercato": "Celtic segna 2+ gol",
+    "p": 0.651,
+    "esatto": "0-2"
+   },
+   {
+    "partita": "Heart of Midlothian - Aberdeen",
+    "ko": "20:45",
+    "mercato": "Over 2,5",
+    "p": 0.652,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Eintracht Frankfurt - Borussia Dortmund",
+    "ko": "20:45",
+    "mercato": "Over 2,5",
+    "p": 0.651,
+    "esatto": "1-2"
+   },
+   {
+    "partita": "Como - Cremonese",
+    "ko": "21:00",
+    "mercato": "Over 2,5",
+    "p": 0.678,
+    "esatto": "3-0"
+   },
+   {
+    "partita": "Arosa - Celta Vigo",
+    "ko": "21:00",
+    "mercato": "2 + Over 1,5",
+    "p": 0.687,
+    "esatto": "0-2"
+   },
+   {
+    "partita": "Fortuna Sittard - FC Twente",
+    "ko": "21:00",
+    "mercato": "Twente segna 2+ gol",
+    "p": 0.658,
+    "esatto": "1-2"
+   },
+   {
+    "partita": "Barcelona - Atlético Madrid",
+    "ko": "21:30",
+    "mercato": "1",
+    "p": 0.665,
+    "esatto": "2-1"
+   }
+  ],
+  "prob_tutte": 0.0067,
+  "quota_equa": 149
+ }
 }
