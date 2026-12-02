@@ -432,5 +432,36 @@
    "Dundee - Celtic ME4 0-2/1-2/0-3/1-3 0,380",
    "Newcastle - Manchester United ME5 0,369"
   ]
+ },
+ "controlli": [
+  {
+   "t": "2026-12-02T22:16:43+00:00",
+   "xi": "Boca XI ufficiale regolare (Merentiel, Villa, Paredes); Colón, Madryn, Grêmio non pubblicati su LiveScore alle 23:16"
+  }
+ ],
+ "audit_parziale_2316": {
+  "fonte": "ESPN",
+  "striscia_grandi_partite": {
+   "Hull 1-1": "VINTA",
+   "Liverpool 2-1": "VINTA",
+   "Brentford 1-1": "VINTA",
+   "Aston Villa 2-1": "PERSA",
+   "Bournemouth 0-0": "PERSA"
+  },
+  "multipla_100_v2": {
+   "Heerenveen 3-0": "VINTA",
+   "Real Sociedad 0-4 (Goal)": "PERSA",
+   "Always Ready 6-0": "VINTA",
+   "Liverpool 2-1 (segna 2+)": "VINTA",
+   "Rangers 3-0": "VINTA",
+   "Celtic 3 gol": "VINTA",
+   "Hearts 4-1": "VINTA",
+   "Frankfurt 5-2": "VINTA",
+   "Como 0-2 (Over 2,5)": "PERSA",
+   "Arosa 1-0": "PERSA",
+   "Fortuna 1-0 (Twente 2+)": "PERSA",
+   "Barcellona 2-0 all'85'": "in corso"
+  },
+  "riserva_scartata": "Sabadell 0-3: esclusa per assenze non verificate, sarebbe stata persa"
  }
 }
