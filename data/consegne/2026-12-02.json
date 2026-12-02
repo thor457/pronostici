@@ -728,5 +728,47 @@
   "p_tutte": 0.242,
   "riserva": "San Jose - Houston 0,714 forma 9/10 (04:00)",
   "esclusa": "Guastatoya - Xelajú 0,784: Guastatoya ha segnato 4 gol in due delle ultime 5"
+ },
+ "striscia_esatti_6": {
+  "issued_at": "2026-12-02T23:16:04+00:00",
+  "legs": [
+   {
+    "partita": "Once Caldas - Independiente Medellín",
+    "ko": "00:20",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.42
+   },
+   {
+    "partita": "Grêmio - Mirassol",
+    "ko": "01:30",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.402
+   },
+   {
+    "partita": "Palmeiras - Coritiba",
+    "ko": "01:30",
+    "blocco": "1-1/2-1/1-2/2-2",
+    "p": 0.374
+   },
+   {
+    "partita": "Vasco da Gama - Vitória",
+    "ko": "01:30",
+    "blocco": "2-0/2-1/3-0/3-1",
+    "p": 0.353
+   },
+   {
+    "partita": "Cartaginés - Alajuelense",
+    "ko": "02:00",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.457
+   },
+   {
+    "partita": "UPNFM - FC Motagua",
+    "ko": "02:00",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.383
+   }
+  ],
+  "p_striscia": 0.0039
  }
 }
