@@ -689,5 +689,44 @@
    "New England-Philadelphia 1/10",
    "Flamengo-Chapecoense 0/10"
   ]
+ },
+ "multigol_non_iniziate_0012": {
+  "issued_at": "2026-12-02T23:08:56+00:00",
+  "mercato": "Multigol casa 0-2 + ospite 0-2 (MultiEsiti 91 esiti)",
+  "legs": [
+   {
+    "partita": "Once Caldas - Independiente Medellín",
+    "ko": "00:20",
+    "p": 0.751,
+    "forma": "9/10"
+   },
+   {
+    "partita": "Remo - Corinthians",
+    "ko": "01:30",
+    "p": 0.758,
+    "forma": "8/10"
+   },
+   {
+    "partita": "Grêmio - Mirassol",
+    "ko": "01:30",
+    "p": 0.752,
+    "forma": "9/10"
+   },
+   {
+    "partita": "Cartaginés - Alajuelense",
+    "ko": "02:00",
+    "p": 0.782,
+    "forma": "7/10"
+   },
+   {
+    "partita": "UPNFM - FC Motagua",
+    "ko": "02:00",
+    "p": 0.723,
+    "forma": "9/10"
+   }
+  ],
+  "p_tutte": 0.242,
+  "riserva": "San Jose - Houston 0,714 forma 9/10 (04:00)",
+  "esclusa": "Guastatoya - Xelajú 0,784: Guastatoya ha segnato 4 gol in due delle ultime 5"
  }
 }
