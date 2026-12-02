@@ -507,5 +507,49 @@
   "p_striscia": 0.0298,
   "striscia_3": 0.149,
   "riserva": "Once Caldas - Independiente Medellín ME4 basso 0,42 forma 6/10 (00:20)"
+ },
+ "striscia_notte_v2": {
+  "issued_at": "2026-12-02T22:49:20+00:00",
+  "revisione_di": "striscia_notte",
+  "motivo": "ricalcolo con le quote delle 23:50: Grêmio-Mirassol scesa a 0,402 (Over 2,5 salito al 48%), sostituita da Once Caldas - Medellín 0,420 con forma 6/10",
+  "legs": [
+   {
+    "partita": "Colón (Santa Fe) - Tristán Suárez",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.582,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Deportivo Madryn - Atlanta",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.534,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Boca Juniors - Platense",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.452,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Once Caldas - Independiente Medellín",
+    "ko": "00:20",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.42,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Cartaginés - Alajuelense",
+    "ko": "02:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.457,
+    "esatto": "1-1"
+   }
+  ],
+  "p_striscia": 0.027,
+  "striscia_3": 0.142
  }
 }
