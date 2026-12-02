@@ -463,5 +463,49 @@
    "Barcellona 2-0 all'85'": "in corso"
   },
   "riserva_scartata": "Sabadell 0-3: esclusa per assenze non verificate, sarebbe stata persa"
+ },
+ "striscia_notte": {
+  "issued_at": "2026-12-02T22:47:32+00:00",
+  "stato": "PRE_XI (Boca XI ufficiale regolare)",
+  "legs": [
+   {
+    "partita": "Colón (Santa Fe) - Tristán Suárez",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.581,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Deportivo Madryn - Atlanta",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.541,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Boca Juniors - Platense",
+    "ko": "00:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.474,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Cartaginés - Alajuelense",
+    "ko": "02:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.453,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Grêmio - Mirassol",
+    "ko": "01:30",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.441,
+    "esatto": "1-0"
+   }
+  ],
+  "p_striscia": 0.0298,
+  "striscia_3": 0.149,
+  "riserva": "Once Caldas - Independiente Medellín ME4 basso 0,42 forma 6/10 (00:20)"
  }
 }
