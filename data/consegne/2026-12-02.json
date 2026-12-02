@@ -336,5 +336,54 @@
    "Once Caldas - Independiente Medellín ME4 basso 0,42, forma 6/10 (00:20)",
    "Cartaginés - Alajuelense ME4 basso 0,45, forma 3/10 (02:00)"
   ]
+ },
+ "striscia_definitiva_1430": {
+  "issued_at": "2026-12-02T13:27:14+00:00",
+  "stato": "PRE_XI",
+  "dati": "ricalcolo completo alle 14:25: assenze FotMob web/365Scores/LiveScore/Transfermarkt, quote aggiornate, forma ESPN, notizie Google News delle ultime 48 ore",
+  "legs": [
+   {
+    "partita": "Colón (Santa Fe) - Tristán Suárez",
+    "ko": "00:00",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.581,
+    "esatto": "1-0",
+    "note": "andata Reducido Primera Nacional; quote: linea gol 1,5, Over 1,5 al 53%; forma 7/10"
+   },
+   {
+    "partita": "Deportivo Madryn - Atlanta",
+    "ko": "00:00",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.541,
+    "esatto": "1-0",
+    "note": "semifinale Reducido (andata secondo ESPN); linea gol 1,5, Over 1,5 al 58%; forma 7/10"
+   },
+   {
+    "partita": "Boca Juniors - Platense",
+    "ko": "00:00",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.474,
+    "esatto": "1-0",
+    "note": "FINALE Copa Argentina, gara secca: conta il 90'; Boca 5 vittorie senza gol subiti; forma 4/10"
+   },
+   {
+    "partita": "Hull City - Nottingham Forest",
+    "ko": "20:30",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.445,
+    "esatto": "0-1",
+    "note": "assenze su 4 fonti; formazioni probabili concordi 20/22; direzione corretta verso il Forest"
+   },
+   {
+    "partita": "Grêmio - Mirassol",
+    "ko": "01:30",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.441,
+    "esatto": "1-0",
+    "note": "forma 4/10; assenze su 2 fonti; orario ESPN 01:30 (365Scores indica 02:30)"
+   }
+  ],
+  "p_striscia": 0.0292,
+  "riserva": "CD Sabadell - Sporting Gijón ME4 basso 0,482 (assenze non verificate su fonti complete)"
  }
 }
