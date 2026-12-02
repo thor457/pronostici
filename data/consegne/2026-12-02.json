@@ -634,5 +634,60 @@
    "Guastatoya - Xelajú 78,4% ma forma contraria (4-0, 4-1)",
    "Remo - Corinthians 75,8% forma 2/10"
   ]
+ },
+ "striscia_non_iniziate_0010": {
+  "issued_at": "2026-12-02T23:07:45+00:00",
+  "legs": [
+   {
+    "partita": "Once Caldas - Independiente Medellín",
+    "ko": "00:20",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.42,
+    "esatto": "1-1",
+    "forma": "6/10"
+   },
+   {
+    "partita": "Grêmio - Mirassol",
+    "ko": "01:30",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.402,
+    "esatto": "1-0",
+    "forma": "4/10"
+   },
+   {
+    "partita": "Palmeiras - Coritiba",
+    "ko": "01:30",
+    "mercato": "ME5 1-1/2-1/1-2/2-2",
+    "p": 0.374,
+    "esatto": "1-1",
+    "forma": "4/10"
+   },
+   {
+    "partita": "Cartaginés - Alajuelense",
+    "ko": "02:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.457,
+    "esatto": "1-1",
+    "forma": "3/10"
+   },
+   {
+    "partita": "UPNFM - FC Motagua",
+    "ko": "02:00",
+    "mercato": "ME4 0-0/1-1/0-1/1-0",
+    "p": 0.383,
+    "esatto": "1-1",
+    "forma": "5/10"
+   }
+  ],
+  "p_striscia": 0.0111,
+  "escluse": [
+   "Guastatoya-Xelajú forma 1/10",
+   "Remo-Corinthians 2/10",
+   "Athletico-PR - São Paulo blocchi quasi pari (0,400 vs 0,375)",
+   "San Jose-Houston 2/10",
+   "St Louis-LAFC 2/10",
+   "New England-Philadelphia 1/10",
+   "Flamengo-Chapecoense 0/10"
+  ]
  }
 }
