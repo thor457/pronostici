@@ -280,5 +280,61 @@
   ],
   "prob_tutte": 0.0067,
   "quota_equa": 149
+ },
+ "striscia_top5_blocchi": {
+  "issued_at": "2026-12-02T13:12:12+00:00",
+  "stato": "PRE_XI",
+  "criterio": "blocco con la probabilità più alta di tutto il palinsesto, forma non contraria, quote presenti",
+  "legs": [
+   {
+    "partita": "Colón (Santa Fe) - Tristán Suárez",
+    "ko": "00:00",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.581,
+    "esatto": "1-0",
+    "note": "andata spareggio Nacional B; forma 7/10 nel blocco; quote O1,5 al 53%; senza storico: probabilità da gol attesi ancorati alle quote"
+   },
+   {
+    "partita": "Deportivo Madryn - Atlanta",
+    "ko": "00:00",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.541,
+    "esatto": "1-0",
+    "note": "andata spareggio Nacional B; forma 7/10; quote O1,5 al 58%; senza storico"
+   },
+   {
+    "partita": "Boca Juniors - Platense",
+    "ko": "00:00",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.484,
+    "esatto": "1-0",
+    "note": "forma 4/10; Boca 5 vittorie senza subire gol"
+   },
+   {
+    "partita": "CD Sabadell - Sporting Gijón",
+    "ko": "20:00",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.478,
+    "esatto": "1-0",
+    "note": "forma 4/10; Sporting senza Gelabert, Casas, Manu Rodríguez"
+   },
+   {
+    "partita": "Hull City - Nottingham Forest",
+    "ko": "20:30",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.445,
+    "esatto": "0-1",
+    "note": "forma 3/10; direzione corretta verso il Forest (quote 49%)"
+   }
+  ],
+  "p_striscia": 0.0324,
+  "escluse": [
+   "Guastatoya - Xelajú (forma 1/10)",
+   "Eldense - Tenerife (forma 1/10)"
+  ],
+  "riserve": [
+   "Once Caldas - Independiente Medellín ME4 basso 0,42, forma 6/10 (00:20)",
+   "Cartaginés - Alajuelense ME4 basso 0,45, forma 3/10 (02:00)"
+  ]
  }
 }
