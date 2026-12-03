@@ -1,0 +1,71 @@
+{
+ "data": "2026-12-03",
+ "audit_notte_2_12": {
+  "Colón 1-0": "blocco VINTO, multigol VINTO",
+  "Madryn 2-1": "blocco PERSO, multigol VINTO",
+  "Boca 3-0": "blocco PERSO, multigol PERSO",
+  "Once Caldas 2-1": "blocco PERSO, multigol VINTO",
+  "Grêmio 1-0": "blocco VINTO, multigol VINTO",
+  "Cartaginés 0-0": "blocco VINTO, multigol VINTO",
+  "Palmeiras 1-1": "ME5 VINTO",
+  "Vasco 3-0": "ME4 casa VINTO",
+  "Remo 0-3": "multigol PERSO",
+  "UPNFM 2-3": "blocco PERSO, multigol PERSO",
+  "esiti": {
+   "multigol_casa_ospite_6": "5/6 (persa solo Boca)",
+   "striscia_esatti_6": "4/6",
+   "striscia_notte_v2": "2/5",
+   "multigol_non_iniziate": "3/5"
+  },
+  "lezione": "le favorite con attacco in forma (Boca 5 vittorie, Corinthians) superano i 2 gol: nei multigol la fascia della favorita va allargata a 0-3 quando le quote la danno sopra il 55%"
+ },
+ "multigol_6_oltre_60": {
+  "issued_at": "2026-12-03T07:02:42+00:00",
+  "legs": [
+   {
+    "partita": "Al Shabab - Al Ettifaq",
+    "ko": "15:40",
+    "mercato": "Multigol casa 0-3 + ospite 0-2",
+    "p": 0.743,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Al Taawoun - Abha",
+    "ko": "15:45",
+    "mercato": "Multigol casa 0-2 + ospite 0-2",
+    "p": 0.711,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "San Antonio Bulo Bulo - GV San José",
+    "ko": "20:00",
+    "mercato": "Multigol casa 0-3 + ospite 0-2",
+    "p": 0.703,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Tottenham Hotspur - Fulham",
+    "ko": "21:00",
+    "mercato": "Multigol casa 0-2 + ospite 0-2",
+    "p": 0.72,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Real Zaragoza - Burgos",
+    "ko": "21:00",
+    "mercato": "Multigol casa 0-2 + ospite 0-2",
+    "p": 0.766,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Deportivo San Pedro - Deportivo Mixco",
+    "ko": "22:00",
+    "mercato": "Multigol casa 0-2 + ospite 0-2",
+    "p": 0.729,
+    "esatto": "1-0"
+   }
+  ],
+  "p_tutte": 0.1493,
+  "nota": "nessun blocco di risultati esatti oltre il 60% nel palinsesto del 3/12 (massimo 43,1% Real Zaragoza-Burgos)"
+ }
+}
