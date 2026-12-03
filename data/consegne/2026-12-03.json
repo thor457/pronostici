@@ -67,5 +67,54 @@
   ],
   "p_tutte": 0.1493,
   "nota": "nessun blocco di risultati esatti oltre il 60% nel palinsesto del 3/12 (massimo 43,1% Real Zaragoza-Burgos)"
+ },
+ "definitive_1410": {
+  "issued_at": "2026-12-03T13:07:13+00:00",
+  "legs": [
+   {
+    "partita": "Al Shabab - Al Ettifaq",
+    "ko": "15:40",
+    "mercato": "Multigol casa 0-3 + ospite 0-2",
+    "p": 0.749,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Al Taawoun - Abha",
+    "ko": "15:45",
+    "mercato": "Multigol casa 0-2 + ospite 0-2",
+    "p": 0.727,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "San Antonio Bulo Bulo - GV San José",
+    "ko": "20:00",
+    "mercato": "Multigol casa 0-3 + ospite 0-2",
+    "p": 0.677,
+    "esatto": "2-1"
+   },
+   {
+    "partita": "Tottenham Hotspur - Fulham",
+    "ko": "21:00",
+    "mercato": "Multigol casa 0-2 + ospite 0-2",
+    "p": 0.72,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Real Zaragoza - Burgos",
+    "ko": "21:00",
+    "mercato": "Multigol casa 0-2 + ospite 0-2",
+    "p": 0.772,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Deportivo San Pedro - Deportivo Mixco",
+    "ko": "22:00",
+    "mercato": "Multigol casa 0-2 + ospite 0-2",
+    "p": 0.729,
+    "esatto": "1-0"
+   }
+  ],
+  "p_tutte": 0.1494,
+  "controllo": "quote aggiornate alle 14:00, formazioni non ancora ufficiali (Tottenham: probabile LiveScore con Solanke, Gallagher)"
  }
 }
