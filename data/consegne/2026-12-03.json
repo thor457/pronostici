@@ -116,5 +116,58 @@
   ],
   "p_tutte": 0.1494,
   "controllo": "quote aggiornate alle 14:00, formazioni non ancora ufficiali (Tottenham: probabile LiveScore con Solanke, Gallagher)"
+ },
+ "striscia_esatti_6": {
+  "issued_at": "2026-12-03T13:08:40+00:00",
+  "legs": [
+   {
+    "partita": "Al Taawoun - Abha",
+    "ko": "15:45",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.392,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Real Zaragoza - Burgos",
+    "ko": "21:00",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.439,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Deportivo San Pedro - Deportivo Mixco",
+    "ko": "22:00",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.401,
+    "esatto": "1-0"
+   },
+   {
+    "partita": "Coquimbo Unido - Universidad de Chile",
+    "ko": "22:00",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.393,
+    "esatto": "1-1"
+   },
+   {
+    "partita": "Liverpool (URU) - Peñarol",
+    "ko": "00:00",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.519,
+    "esatto": "0-1"
+   },
+   {
+    "partita": "Monterrey - Guadalajara",
+    "ko": "04:00",
+    "blocco": "0-0/1-1/0-1/1-0",
+    "p": 0.406,
+    "esatto": "1-1"
+   }
+  ],
+  "p_striscia": 0.00571,
+  "escluse": [
+   "Coria-Málaga forma 1/10",
+   "Amorebieta-Osasuna 0/10",
+   "Real Ávila-Getafe blocchi quasi pari"
+  ]
  }
 }
