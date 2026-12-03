@@ -169,5 +169,35 @@
    "Amorebieta-Osasuna 0/10",
    "Real Ávila-Getafe blocchi quasi pari"
   ]
+ },
+ "striscia_mista_1425": {
+  "issued_at": "2026-12-03T13:22:32+00:00",
+  "legs": [
+   {
+    "partita": "Tottenham Hotspur - Fulham",
+    "ko": "21:00",
+    "mercato": "1",
+    "p": 0.53,
+    "esatto": "2-0",
+    "motivo": "Spurs 3 vittorie su 3 in casa (3-1, 2-0, 2-0); Fulham senza vittorie nelle ultime 6 (1-1 x3); 8 assenti Spurs"
+   },
+   {
+    "partita": "Juventus - Sassuolo",
+    "ko": "21:00",
+    "mercato": "1X + Over 2,5",
+    "p": 0.55,
+    "esatto": "3-1",
+    "motivo": "Juve Over in 5 delle ultime 6, Sassuolo 17 gol subiti nelle ultime 6 (6-2, 4-2, 3-0)"
+   },
+   {
+    "partita": "Liverpool (URU) - Peñarol",
+    "ko": "00:00",
+    "mercato": "MultiEsiti 4 0-0/1-1/0-1/1-0",
+    "p": 0.519,
+    "esatto": "0-1",
+    "motivo": "unico blocco sopra il 50% del giorno"
+   }
+  ],
+  "p_tutte": 0.1513
  }
 }
